@@ -1,4 +1,4 @@
-const VERSION = 'orakulum-1.0';
+const VERSION = 'orakulum-1.0.1';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'terms-a.js', 'terms-b.js', 'duels.js', 'manifest.webmanifest',
   'fonts/jost-latin-wght-normal.woff2', 'fonts/jost-latin-ext-wght-normal.woff2',
   'fonts/limelight-latin-400-normal.woff2', 'fonts/limelight-latin-ext-400-normal.woff2',
