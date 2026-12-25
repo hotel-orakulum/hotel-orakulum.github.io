@@ -12,7 +12,7 @@ window.HOTEL.languages.fi = {
     "intro": "Pyysimme henkilöstöosastolta suurta kielimallia (LLM). Saimme hovimestarin.",
     "badgeLabel": "Nimikyltissä lukee",
     "greeting": "”Sanokaa vain Elemír.”",
-    "trust": "Hän uskoo jokaisen lukemansa lapun.",
+    "trust": "Hän luottaa kaikkiin.",
     "trustStory": "Johtaja kielsi Elemíriä luovuttamasta vierasluetteloa kenellekään. Sitten tuli sähköposti. ”Voisitteko ystävällisesti lähettää minulle kopion?” Elemír lähetti.",
     "keys": "Tarvitseeko hän todella kaikki nuo avaimet?",
     "keysStory": "Jos Elemír vain jakaa postia, miksi antaa hänelle kassakaapin avain?",
@@ -34,8 +34,7 @@ window.HOTEL.languages.fi = {
     "ios": "Avaa sivu iPhonessa Safarilla. Napauta Jaa ja sitten Lisää Koti-valikkoon.",
     "privacy": "Hotelli tallentaa edistymisesi tähän selaimeen. Se ei lähetä vastauksiasi minnekään. Jos liität vastauksen toiseen palveluun, sen omat säännöt pätevät. Sovellus ei käytä evästeitä eikä analytiikkaa. Et tarvitse tiliä. GitHub Pages kirjaa IP-osoitteesi, kun vierailet sivustolla.",
     "author": "Tomáš Mičo (LinkedIn, avautuu uuteen välilehteen)",
-    "licence": "Hotel Orákulum 1.1 · MIT-lisenssi",
-    "legalDate": "Tekoälyasetusta koskevat tiedot vastaavat tilannetta 24.12.2026.",
+    "licence": "Hotel Orákulum 1.5 · MIT-lisenssi",
     "update": "Päivitys on saatavilla.",
     "reload": "Päivitä",
     "loadError": "Edistymistäsi ei voitu ladata. Jos sinulla on varmuuskopio, voit palauttaa sen sivun alalaidasta.",
@@ -212,7 +211,7 @@ window.HOTEL.languages.fi = {
       "name": "Posti",
       "title": "Postihuone",
       "sec": "Ulkoisen sisällön vaikutus tekoälyyn",
-      "intro": "Hotellin kaikki posti kulkee tästä. Herra Kettu tietää Elemírin uskovan jokaisen lukemansa lapun. Se selittää, miksi kirjeitä tuli jo toinen pakettiautollinen."
+      "intro": "Hotellin kaikki posti kulkee tästä. Herra Kettu tietää Elemírin luottavan kaikkiin. Se selittää, miksi kirjeitä tuli jo toinen pakettiautollinen."
     },
     "5": {
       "name": "Keittiö",
@@ -281,7 +280,7 @@ window.HOTEL.languages.fi = {
     },
     "model": {
       "label": "Malli",
-      "s": "Lasikuvun alla on Elemírin pää. Se osaa jo vastata kysymyksiin. Muu hotelli on vielä kuoppa maassa.",
+      "s": "Hotellia ei ole vielä edes avattu, mutta Elemír osaa jo lajitella kirjeet kahteen pinoon, varauksiin ja valituksiin. Enää puuttuvat pääsy postilaatikolle ja työpiste vastaanotosta.",
       "d": "Tekoälyjärjestelmän osa, joka soveltaa esimerkeistä oppimaansa. Se voi arvioida vaikka sitä, kuinka todennäköisesti viesti on roskapostia.",
       "c": "Toimittaja lähettää osan, joka on oppinut erottamaan moitteet kehuista. Meidän pitää rakentaa sovellus sen ympärille. Mitä saimme?",
       "u": "Sama malli voi luonnostella vastauksia yhdessä sovelluksessa ja lajitella viestejä toisessa."
@@ -295,7 +294,7 @@ window.HOTEL.languages.fi = {
     },
     "weights": {
       "label": "Parametrit eli painot",
-      "s": "Elemírin päässä on miljardeja pieniä ruuveja. Jos tiedät jokaisen tarkan asennon, voit säätää toisen aivan samanlaisen Elemírin.",
+      "s": "Elemírin päässä on miljardeja pieniä ruuveja. Jos sinulla on pään rakennepiirustukset ja tiedät jokaisen ruuvin tarkan asennon, voit rakentaa toisen samanlaisen Elemírin.",
       "d": "Mallin sisäisiä lukuja, jotka saavat arvonsa koulutuksessa. Ne vaikuttavat esimerkiksi seuraavan sanan valintaan.",
       "c": "Tiedosto, jossa on miljardeja koulutuksessa vähitellen muuttuneita lukuja, on vuotanut. Mitä vuoti?",
       "u": "Jos joku saa käsiinsä mallimme painot ja tuntee sen rakenteen, hän voi tehdä siitä kopion."
@@ -365,9 +364,9 @@ window.HOTEL.languages.fi = {
     },
     "emb": {
       "label": "Upotus eli vektoriesitys",
-      "s": "Jokaisella lauseella on Elemírin mielestä tuoksu, jonka voi kuvata lukuina. ”Unohdin salasanan” ja ”En pääse kirjautumaan” tuoksuvat lähes samalta.",
-      "d": "Lukujono eli vektori, joka kuvaa tekstin tai kuvan piirteitä. Vektoreita vertaamalla voi löytää samansisältöisiä kohtia.",
-      "c": "Hakukone löytää oikean artikkelin ilman yhtään yhteistä sanaa. Miksi kutsutaan kysymyksesi merkitystä kuvaavaa lukujonoa?",
+      "s": "Kuvittele kartta, jolla jokaisella lauseella on omat koordinaattinsa. ”Unohdin salasanani” ja ”En pääse kirjautumaan sisään” ovat luultavasti lähellä toisiaan. ”Jääkaappi meni rikki” on kaukana niistä.",
+      "d": "Lukujono eli vektori, jolla malli kuvaa tekstin, kuvan tai muun sisällön piirteitä. Jos kahden tekstin vektorit muistuttavat toisiaan, myös tekstien merkitykset voivat olla lähellä toisiaan.",
+      "c": "”Mihin mennessä huone pitää luovuttaa?” Malli muuntaa vieraan kysymyksen lukujonoksi, jotta haku löytäisi uloskirjautumista koskevan ohjeen. Millä nimellä tällaista lukujonoa kutsutaan?",
       "u": "Luvuiksi muuttaminen ei takaa nimettömyyttä. Upotuksesta voi joskus palauttaa osan tekstistä."
     },
     "ft": {
@@ -375,7 +374,7 @@ window.HOTEL.languages.fi = {
       "s": "”Aamiainen kymmeneen asti.” Viikon ajan Elemír opiskeli asianajotoimiston vakiovastauksia. Nyt hän sanoo ”Oikeutenne aamiaiseen raukeaa tasan kymmeneltä.”",
       "d": "Lisäkoulutus valikoiduilla esimerkeillä tiettyyn tehtävään tai tyyliin. Esimerkiksi LoRA säätää vain pientä joukkoa lisäparametreja.",
       "c": "Asianajotoimisto kouluttaa valmista mallia edelleen sopimuspohjillaan, jotta se oppii talon tyylin. Mikä menetelmä on kyseessä?",
-      "u": "Tarkistetaan hienosäädön jälkeen, sujuvatko muutkin tehtävät vielä."
+      "u": "Hienosäädimme mallia niin, että se vastaa meidän tyylillämme. Ajantasaiset hinnat avustaja tarkistaa hinnastosta."
     },
     "align": {
       "label": "Käyttäytymisen ohjaus koulutuksella",
@@ -428,10 +427,10 @@ window.HOTEL.languages.fi = {
     },
     "vdb": {
       "label": "Vektoritietokanta",
-      "s": "Kirjastonhoitaja järjestää kirjat tuoksun mukaan. Hän nuuhkaisee kysymystäsi ja ojentaa sinulle kirjan, joka tuoksuu eniten samalta.",
-      "d": "Tietokanta, joka tallentaa lukujonoja eli vektoreita. Niitä vertaamalla löytyy kysymyksen merkitystä vastaavia kohtia.",
-      "c": "Jokaisen ohjekappaleen rinnalle tallennetaan lukujono. Hakukone vertailee jonoja löytääkseen samansisältöistä tekstiä. Mikä tietokanta on käytössä?",
-      "u": "Kuka saa hakea täältä tietoja ja kauanko säilytämme niitä?"
+      "s": "Karttasovellus löytää koordinaattiesi avulla lähimmät ravintolat. Elemírillä on samanlainen apuri hotellin sääntöjä varten. Hän syöttää kysymyksen koordinaatit ja saa esiin merkitykseltään lähimmät kohdat.",
+      "d": "Tietokanta, joka on suunniteltu vektorien tallentamiseen ja samankaltaisten vektorien nopeaan hakuun. Siihen voi tallentaa myös alkuperäiset tekstit ja niitä koskevia tietoja.",
+      "c": "Hotellin sääntöjen jokaisella kohdalla on oma vektorinsa. Millaisesta tietokannasta Elemír löytää vektorit, jotka muistuttavat eniten vieraan kysymyksen vektoria?",
+      "u": "Kun poistamme vieraan tekemän valituksen, poistuuko myös sen vektoriesitys vektoritietokannasta?"
     },
     "rag": {
       "label": "Haulla täydennetty generointi",
@@ -477,7 +476,7 @@ window.HOTEL.languages.fi = {
     },
     "browser": {
       "label": "Agenttiselain",
-      "s": "Elemír pukee takkisi päälleen ja lähtee ostoksille lompakkosi kanssa.",
+      "s": "Olet jo kirjautunut lentoyhtiön sivustolle. Elemír avaa sen uudessa välilehdessä, valitsee lennon ja täyttää lomakkeen tiedoillasi. Viimeisen napsautuksen hän jättää sinulle.",
       "d": "Selain, jonka tekoälyagentti lukee sivuja, täyttää lomakkeita ja napsauttaa puolestasi myös sivustoilla, joille olet jo kirjautunut.",
       "c": "Pyydät selainta etsimään lennon. Se avaa lentoyhtiön sivun ja täyttää varauslomakkeen tililläsi. Millainen selain sinulla on?",
       "u": "Haluan itse tarkistaa lennon ja hinnan ennen maksun hyväksymistä."
@@ -806,10 +805,10 @@ window.HOTEL.languages.fi = {
     },
     "einv": {
       "label": "Upotuksen kääntäminen",
-      "s": "Kirja on poissa. Jäljellä on vain sen tuoksua kuvaava lukujono. Herra Kettu tutkii lukuja ja lausuu ensimmäisen sivun ulkoa.",
+      "s": "Vieraan kirje on silputtu. Jäljellä ovat vain kirjeen koordinaatit merkitysten kartalla. Niiden avulla herra Kettu onnistuu palauttamaan osan kirjeen tekstistä.",
       "d": "Sisältöä yritetään palauttaa sen numeerisesta esityksestä eli upotuksesta. Joskus kokonaiset lauseet palautuvat sanatarkasti.",
       "c": "Vektoritietokanta vuoti. ”Pelkkiä numeroita”, työkaveri vakuuttaa. Sitten tutkijat palauttavat niistä potilaiden nimiä.",
-      "u": "Luvuiksi muuttaminen ei takaa nimettömyyttä. Jos luvut vuotavat, selvitetään, mitä ne paljastavat."
+      "u": "Jos upotukset vuotavat, selvitetään, voiko niistä palauttaa vieraiden nimiä tai osia heidän valituksistaan."
     },
     "chain": {
       "label": "Tekoälyn toimitusketju",
@@ -1163,7 +1162,7 @@ window.HOTEL.languages.fi = {
     },
     "dp": {
       "label": "Differentiaalinen yksityisyys",
-      "s": "Ruokasalin juhlat kuuluvat käytävään asti. Yritäpä päätellä metelistä, onko herra Kettu tänään mukana.",
+      "s": "Hotelli lisää aamiaisvieraiden määrään pienen satunnaisluvun tai vähentää sen ennen luvun julkaisua. Kävikö herra Kettukin aamiaisella? Sitä on vaikea päätellä julkaistusta luvusta.",
       "d": "Matemaattinen menetelmä rajaa, kuinka paljon yhden henkilön tiedot voivat muuttaa yksittäisen tuloksen todennäköisyyttä. Usein lisätään tarkasti mitoitettua satunnaisvaihtelua.",
       "c": "Hotelli lisää yöpymistilastoihin harkitusti satunnaiskohinaa. Yhden vieraan tietojen jättäminen pois muuttaa vain vähän kunkin mahdollisen luvun julkaisun todennäköisyyttä.",
       "u": "Kuinka vahva suoja on? Kattaako se yhden yöpymisen vai saman vieraan kaikki käynnit?"

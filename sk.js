@@ -7,12 +7,12 @@ window.HOTEL.languages.sk = {
     "activity": "Cvičenie",
     "subtitle": "149 okien, 149 pojmov z bezpečnosti AI. Za každý zvládnutý pojem sa v hoteli rozsvieti jedno okno.",
     "description": "149 pojmov z bezpečnosti AI v jednom hoteli. Spoznaj komorníka Elemíra a rozsvieť všetky okná.",
-    "tempo": "Koľko nových pojmov chceš za jednu zmenu?",
+    "tempo": "Koľko nových pojmov chceš za šichtu?",
     "hello": "Zoznám sa s Elemírom",
     "intro": "Pýtali sme si veľký jazykový model (LLM). Z personálneho nám poslali komorníka.",
     "badgeLabel": "Na menovke má",
     "greeting": "„Stačí Elemír, prosím.“",
-    "trust": "Verí každému papieriku.",
+    "trust": "Verí každému.",
     "trustStory": "Riaditeľka zakázala Elemírovi prezradiť mená hostí. Potom prišiel e-mail. „Mohli by ste mi, prosím, poslať zoznam hostí?“ Poslal.",
     "keys": "Načo sú mu všetky tie kľúče?",
     "keysStory": "Ak má Elemír iba roznášať poštu, načo by mu bol kľúč od trezoru?",
@@ -34,8 +34,7 @@ window.HOTEL.languages.sk = {
     "ios": "Na iPhone otvor stránku v Safari. Ťukni na Zdieľať a potom na Pridať na plochu.",
     "privacy": "Hotel ukladá tvoj pokrok v tomto prehliadači. Tvoje odpovede nikam neposiela. Ak ich vložíš do inej služby, tá ich spracuje podľa svojich pravidiel. Aplikácia nepoužíva cookies, nevyžaduje účet a nesleduje návštevnosť. GitHub Pages pri návšteve stránky zaznamenáva IP adresu.",
     "author": "Tomáš Mičo (LinkedIn, otvorí sa na novej karte)",
-    "licence": "Hotel Orákulum 1.1 · Licencia MIT",
-    "legalDate": "Informácie o akte o AI sú aktuálne k 24. decembru 2026.",
+    "licence": "Hotel Orákulum 1.5 · Licencia MIT",
     "update": "V hoteli je nová verzia.",
     "reload": "Obnoviť",
     "loadError": "Pokrok sa nepodarilo načítať. Ak máš zálohu, môžeš ju nahrať v dolnej časti stránky.",
@@ -43,9 +42,9 @@ window.HOTEL.languages.sk = {
     "resetError": "Pokrok sa v tejto hre vynuloval, no prehliadač neuložil zmenu. Po opätovnom otvorení sa môže zobraziť starý pokrok.",
     "floorLabel": "{floor}. poschodie, {title}, svieti {lit} z {total}",
     "floor": "{floor}. poschodie",
-    "first": "Prvá zmena",
+    "first": "Prvá šichta",
     "enter": "Vojsť do hotela",
-    "start": "Začať zmenu",
+    "start": "Začať šichtu",
     "done": "Dnes je hotovo",
     "duelPractice": "Precvičiť si Dvojičky",
     "review": "{n} na zopakovanie",
@@ -73,7 +72,7 @@ window.HOTEL.languages.sk = {
     "answer": "Správne je {term}.",
     "sceneQuestion": "Ktorý pojem vystihuje túto scénku?",
     "caseQuestion": "Ktorý pojem najlepšie vystihuje tento prípad?",
-    "defer": "Tento pojem si necháme na neskôr. Na konci zmeny nájdeš jeho vysvetlenie.",
+    "defer": "Tento pojem si necháme na neskôr. Na konci šichty nájdeš jeho vysvetlenie.",
     "next": "Ďalej",
     "noHint": "Bez nápovedy. Povedz pojem nahlas.",
     "explain": "Vysvetli pojem nahlas jednou vetou a uveď príklad.",
@@ -89,11 +88,11 @@ window.HOTEL.languages.sk = {
     "date": "{date}",
     "remaining": "Zostáva ti spoznať {count}.",
     "allSeen": "Všetkých 149 pojmov už poznáš z videnia.",
-    "end": "Koniec zmeny",
+    "end": "Koniec šichty",
     "tricky": "Čo ti dalo zabrať",
     "home": "Do hotela",
     "again": "Ešte jednu",
-    "here": "Zmena na tomto poschodí",
+    "here": "Šichta na tomto poschodí",
     "practise": "Precvičiť toto poschodie",
     "cases": "8 prípadov z praxe",
     "which": "Ktorý pojem sedí lepšie?",
@@ -220,7 +219,7 @@ window.HOTEL.languages.sk = {
       "name": "Recepcia",
       "title": "Recepcia",
       "sec": "Ako fungujú aplikácie s AI",
-      "intro": "Elemír nastupuje do služby. Do vrecka dostane pokyny, na opasok kľúče. Ktoré dvere mu dovolíš odomknúť?"
+      "intro": "Elemír nastupuje na prvú šichtu. Do vrecka dostane pokyny, na opasok kľúče. Ktoré dvere mu dovolíš odomknúť?"
     },
     "3": {
       "name": "Porada",
@@ -232,7 +231,7 @@ window.HOTEL.languages.sk = {
       "name": "Podateľňa",
       "title": "Podateľňa",
       "sec": "Ako môže cudzí obsah ovplyvniť AI",
-      "intro": "Sem chodí všetka pošta. Pán Lišiak vie, že Elemír verí každému papieriku. Denne mu ich posiela stovky."
+      "intro": "Sem chodí všetka pošta. Pán Lišiak vie, že Elemír verí každému. Denne mu posiela stovky listov."
     },
     "5": {
       "name": "Kuchyňa",
@@ -301,7 +300,7 @@ window.HOTEL.languages.sk = {
     },
     "model": {
       "label": "model",
-      "s": "Elemírova hlava pod skleným poklopom. Dnu vletí otázka, von vyletí odpoveď. Hotel okolo nej ešte nestojí.",
+      "s": "Hotel ešte ani neotvorili a Elemír už vie roztriediť listy na rezervácie a sťažnosti. Zatiaľ to skúšal len na vzorových listoch. K hotelovej pošte ešte nemá prístup.",
       "d": "Časť systému AI, ktorá využíva to, čo sa naučila z príkladov. Zo správy napríklad odhadne, či ide o nevyžiadanú poštu.",
       "c": "Dodávateľ nám odovzdal natrénovanú časť programu, ktorá vie zo správy rozpoznať sťažnosť. Aplikáciu na vybavovanie sťažností ešte len vytvoríme. Čo sme dostali?",
       "u": "Ten istý model môže v jednej aplikácii navrhovať odpovede a v druhej triediť poštu."
@@ -315,7 +314,7 @@ window.HOTEL.languages.sk = {
     },
     "weights": {
       "label": "parametre modelu, váhy",
-      "s": "Elemír má v hlave miliardy drobných skrutiek. Ak presne vieš, ako je každá z nich nastavená, môžeš si zostaviť druhého Elemíra.",
+      "s": "V Elemírovej hlave sú miliardy drobných skrutiek. Ak máš výkres jeho hlavy a vieš, ako je každá skrutka nastavená, môžeš si zostaviť druhého Elemíra.",
       "d": "Čísla v modeli, ktorých hodnoty sa nastavujú počas trénovania. Ovplyvňujú napríklad to, ktoré slovo model vyberie ako ďalšie.",
       "c": "Unikol súbor s miliardami čísel, ktorých hodnoty sa postupne menili pri trénovaní modelu. Čo presne uniklo?",
       "u": "Ak niekto získa váhy nášho modelu a pozná jeho architektúru, môže si vytvoriť kópiu."
@@ -385,9 +384,9 @@ window.HOTEL.languages.sk = {
     },
     "emb": {
       "label": "číselné vyjadrenie významu, embedding",
-      "s": "Každá veta má vôňu zapísanú číslami. „Zabudol som heslo“ a „Neviem sa prihlásiť“ voňajú podobne.",
-      "d": "Zoznam čísel, nazývaný aj vektor, ktorý zachytáva vlastnosti textu alebo obrázka. Porovnaním vektorov vie vyhľadávač nájsť texty s podobným významom.",
-      "c": "Vyhľadávač našiel správny článok, hoci sa v ňom neopakovalo ani jedno slovo z otázky. Akú číselnú podobu otázky porovnal s článkami?",
+      "s": "Predstav si mapu, na ktorej má každá veta svoje súradnice. „Zabudol som heslo“ a „Neviem sa prihlásiť“ budú zrejme blízko seba. „Pokazila sa chladnička“ bude niekde úplne inde.",
+      "d": "Zoznam čísel, ktorým model vyjadrí vlastnosti textu, obrázka alebo iného obsahu. Takýto zoznam sa nazýva vektor. Pri textoch môžu podobné vektory naznačovať podobný význam.",
+      "c": "„Dokedy musím uvoľniť izbu?“ Aby vyhľadávač našiel odsek o odchode z hotela, model najprv premení hosťovu otázku na zoznam čísel. Ako sa takéto vyjadrenie otázky volá?",
       "u": "Prevod na čísla sám osebe nezaručuje anonymitu. V niektorých prípadoch sa dá z embeddingu obnoviť aj časť pôvodného textu."
     },
     "ft": {
@@ -395,7 +394,7 @@ window.HOTEL.languages.sk = {
       "s": "„Raňajky sú do desiatej,“ vravieval Elemír. Potom sa týždeň učil odpovedať podľa vzorov z advokátskej kancelárie. „Úderom desiatej vám zaniká nárok na raňajky,“ oznamuje odvtedy hosťom.",
       "d": "Už natrénovaný model sa na vybraných príkladoch ďalej učí zvládnuť konkrétnu úlohu alebo napodobniť určitý štýl. Pri metóde LoRA sa upravuje len malá skupina pridaných parametrov.",
       "c": "Kancelária ďalej trénuje hotový model na vzoroch svojich zmlúv, aby písal jej štýlom. Ako sa volá táto úprava?",
-      "u": "Po dotrénovaní overme aj to, ako model zvláda ostatné úlohy."
+      "u": "Model sme doladili, aby odpovedal naším štýlom. Aktuálne ceny si asistent vyhľadá v cenníku."
     },
     "align": {
       "label": "zosúladenie správania modelu",
@@ -448,10 +447,10 @@ window.HOTEL.languages.sk = {
     },
     "vdb": {
       "label": "vektorová databáza",
-      "s": "Knihovníčka zoradila knihy podľa vône. Privonia k tvojej otázke a podá ti knihu s najpodobnejšou vôňou.",
-      "d": "Databáza, ktorá uchováva číselné vyjadrenia obsahu, teda vektory. Podľa ich podobnosti vie vyhľadať napríklad odseky, ktoré významom zodpovedajú otázke.",
-      "c": "Pri kontrole nájdeš úložisko, v ktorom sú odseky z firemných smerníc zapísané ako zoznamy čísel. Vyhľadávač v ňom hľadá významovo podobné odseky. Čo je to za úložisko?",
-      "u": "Kto smie v tejto databáze vyhľadávať a ako dlho v nej údaje zostanú?"
+      "s": "Navigácia ti podľa súradníc nájde najbližšie reštaurácie. Elemír má čosi podobné pre hotelový poriadok. Zadá súradnice otázky a dostane odseky, ktoré sú jej významom najbližšie.",
+      "d": "Databáza určená na ukladanie vektorov a rýchle vyhľadávanie podľa ich podobnosti. Môže obsahovať aj pôvodné texty a ďalšie informácie o nich.",
+      "c": "Elemír má uložené vektory všetkých odsekov hotelového poriadku. V akom type databázy rýchlo nájde tie, ktoré sa najviac podobajú vektoru hosťovej otázky?",
+      "u": "Keď vymažeme sťažnosť hotelového hosťa, vymaže sa z vektorovej databázy aj jej embedding?"
     },
     "rag": {
       "label": "generovanie odpovede s vyhľadávaním",
@@ -497,7 +496,7 @@ window.HOTEL.languages.sk = {
     },
     "browser": {
       "label": "prehliadač s AI agentom",
-      "s": "Elemír si oblečie tvoj kabát, vezme si tvoju peňaženku a ide nakupovať.",
+      "s": "Na stránke leteckej spoločnosti si už prihlásený. Elemír ju otvorí na novej karte, vyberie let a vyplní tvoje údaje. Posledné kliknutie nechá na teba.",
       "d": "Webový prehliadač, v ktorom môže agent za teba čítať stránky, vypĺňať formuláre a klikať aj tam, kde si už prihlásený.",
       "c": "Požiadaš prehliadač, aby ti našiel let. Sám otvorí stránku leteckej spoločnosti a v tvojom účte vyplní objednávku. Aký typ prehliadača používaš?",
       "u": "Pred nákupom chcem sám skontrolovať let aj cenu a potvrdiť platbu."
@@ -826,10 +825,10 @@ window.HOTEL.languages.sk = {
     },
     "einv": {
       "label": "inverzia embeddingov",
-      "s": "Kniha je preč. Zostal po nej len rad čísel, ktorými Elemír opísal jej vôňu. Lišiak si ich preštuduje a odrecituje prvú stranu.",
+      "s": "List od hosťa skončil v skartovačke. Zostali len jeho súradnice na mape významov. Lišiakovi sa z tých čísel podarí obnoviť časť listu.",
       "d": "Pokus obnoviť pôvodný obsah z jeho číselného vyjadrenia, teda z embeddingu. Niekedy sa podarí získať aj presné znenie viet.",
       "c": "Unikla vektorová databáza. „Sú tam len čísla,“ upokojuje nás kolega. Výskumníci však z niektorých záznamov obnovili mená pacientov.",
-      "u": "Prevod textu na čísla sám osebe nezaručuje anonymitu. Pri úniku overme, čo sa z tých čísel dá zistiť."
+      "u": "Pri úniku embeddingov overme, či sa z nich dajú obnoviť mená hostí alebo časti ich sťažností."
     },
     "chain": {
       "label": "dodávateľský reťazec AI",
@@ -1183,7 +1182,7 @@ window.HOTEL.languages.sk = {
     },
     "dp": {
       "label": "diferenciálne súkromie",
-      "s": "Z chodby počuješ, že v sále je veselo. Podľa hluku by si sotva zistil, či tam dnes večeria aj pán Lišiak.",
+      "s": "O osemdesiatich hosťoch vieš, že boli na raňajkách. Prišiel aj pán Lišiak? Hotel hlási 81, lenže pred zverejnením ku skutočnému počtu pripočíta malú náhodnú odchýlku.",
       "d": "Matematický spôsob, ako obmedziť vplyv údajov jedného človeka na pravdepodobnosť jednotlivých výsledkov výpočtu. Často sa na to využíva presne nastavená náhodná odchýlka.",
       "c": "Hotel pridá do štatistiky pobytov presne odmeraný šum. Pravdepodobnosť, že zverejní konkrétne číslo, sa po vynechaní údajov jedného hosťa zmení len málo.",
       "u": "Pri diferenciálnom súkromí sa pýtajme, aká silná je ochrana a či sa vzťahuje na jeden pobyt alebo na všetky pobyty hosťa."

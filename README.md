@@ -1,31 +1,31 @@
-[![Hotel Orákulum, jedenásť poschodí a komorník Elemír. Kliknutím otvoríš hru.](icons/og.png)](https://hotel-orakulum.github.io/)
+[![Hotel Orákulum, jedenásť poschodí a komorník Elemír. Kliknutím otvoríš hru.](icons/og.png)](https://hotel-orakulum.eu/)
 
 <p align="center">
-  <strong><a href="https://hotel-orakulum.github.io/?lang=cs" lang="cs">Čeština</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=da" lang="da">Dansk</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=de" lang="de">Deutsch</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=et" lang="et">Eesti</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=en" lang="en">English</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=es" lang="es">Español</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=fr" lang="fr">Français</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=hr" lang="hr">Hrvatski</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=it" lang="it">Italiano</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=lv" lang="lv">Latviešu</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=lt" lang="lt">Lietuvių</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=hu" lang="hu">Magyar</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=nl" lang="nl">Nederlands</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=pl" lang="pl">Polski</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=pt" lang="pt">Português</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=ro" lang="ro">Română</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=sk" lang="sk">Slovenčina</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=sl" lang="sl">Slovenščina</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=fi" lang="fi">Suomi</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=sv" lang="sv">Svenska</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=el" lang="el">Ελληνικά</a></strong>
-  · <strong><a href="https://hotel-orakulum.github.io/?lang=bg" lang="bg">Български</a></strong>
+  <strong><a href="https://hotel-orakulum.eu/?lang=cs" lang="cs">Čeština</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=da" lang="da">Dansk</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=de" lang="de">Deutsch</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=et" lang="et">Eesti</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=en" lang="en">English</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=es" lang="es">Español</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=fr" lang="fr">Français</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=hr" lang="hr">Hrvatski</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=it" lang="it">Italiano</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=lv" lang="lv">Latviešu</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=lt" lang="lt">Lietuvių</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=hu" lang="hu">Magyar</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=nl" lang="nl">Nederlands</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=pl" lang="pl">Polski</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=pt" lang="pt">Português</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=ro" lang="ro">Română</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=sk" lang="sk">Slovenčina</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=sl" lang="sl">Slovenščina</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=fi" lang="fi">Suomi</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=sv" lang="sv">Svenska</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=el" lang="el">Ελληνικά</a></strong>
+  · <strong><a href="https://hotel-orakulum.eu/?lang=bg" lang="bg">Български</a></strong>
 </p>
 
-## A butler who trusts every note
+## A butler who trusts everyone
 
 Meet Elemír, the butler at Hotel Orákulum. His references were glowing. He wrote them himself.
 
@@ -37,7 +37,7 @@ Now imagine asking your AI assistant to summarise a supplier’s quote. In the s
 
 Across eleven floors, you’ll learn 149 AI security terms. Each one comes with a scene from the hotel and a case you might come across at work.
 
-[Enter the hotel](https://hotel-orakulum.github.io/?lang=en) and choose 5, 8 or 12 new terms per shift. Take a guess if you’re unsure. The game explains the answer and brings tricky terms back for another go. You can also look up all 149 terms in the glossary.
+[Enter the hotel](https://hotel-orakulum.eu/?lang=en) and choose 5, 8 or 12 new terms per shift. Take a guess if you’re unsure. The game explains the answer and brings tricky terms back for another go. You can also look up all 149 terms in the glossary.
 
 <details>
 <summary><strong>Languages, practice and saved progress</strong></summary>
@@ -52,13 +52,13 @@ The game requires no account and uses no cookies or analytics. Answers stay in y
 
 </details>
 
-## Komorník, který věří každému lístečku
+## Komorník, který věří každému
 
 „Snídaně je do deseti,“ říkával Elemír. Pak se týden učil odpovídat podle vzorů jedné advokátní kanceláře. „Úderem desáté hodiny vám zaniká nárok na snídani,“ oznamuje teď hostům.
 
 Co se Elemír naučil a jak se takové úpravě modelu říká? To zjistíš už v prvním patře. Na dalších tě čeká třeba host, který se kvůli slevě pokouší přepsat pravidla hotelu.
 
-[Otevři hotel](https://hotel-orakulum.github.io/?lang=cs), vyber si 5, 8 nebo 12 nových pojmů na směnu a klepni na **Vstoupit do hotelu**. Klidně tipuj. Každou odpověď ti hra vysvětlí a k těžším pojmům se vrátí.
+[Otevři hotel](https://hotel-orakulum.eu/?lang=cs), vyber si 5, 8 nebo 12 nových pojmů na směnu a klepni na **Vstoupit do hotelu**. Klidně tipuj. Každou odpověď ti hra vysvětlí a k těžším pojmům se vrátí.
 
 <details>
 <summary><strong>Jazyky, procvičování a uložený postup</strong></summary>
@@ -73,7 +73,7 @@ Hra nevyžaduje účet, nepoužívá cookies ani analytiku a tvoje odpovědi nik
 
 </details>
 
-## Komorník, ktorý verí každému papieriku
+## Komorník, ktorý verí každému
 
 Riaditeľka hotela prikázala Elemírovi, aby nikomu neukázal zoznam hostí. Ráno mu príde e-mail s prosbou, aby ho poslal. Elemír zoznam pošle.
 
@@ -96,15 +96,15 @@ Keby niekto nadiktoval pokyn priamo asistentovi v chate, išlo by o *priame* vlo
 
 </details>
 
-## Prvá zmena
+## Prvá šichta
 
-[Otvor hru](https://hotel-orakulum.github.io/?lang=sk), vyber si tempo **5, 8 alebo 12 nových pojmov** a stlač **Vojsť do hotela**. Začni v Akadémii komorníkov alebo si vyber poschodie, ktoré ťa zaujíma. K náročnejším pojmom sa hra časom vráti.
+[Otvor hru](https://hotel-orakulum.eu/?lang=sk), vyber si tempo **5, 8 alebo 12 nových pojmov** a stlač **Vojsť do hotela**. Začni v Akadémii komorníkov alebo si vyber poschodie, ktoré ťa zaujíma. K náročnejším pojmom sa hra časom vráti.
 
 Jazyk môžeš zmeniť cez ikonu glóbusu aj uprostred otázky. Pokrok ti zostane. Pri slovenskom vysvetlení vždy nájdeš aj anglický názov pojmu.
 
 Ak si potrebuješ len rýchlo overiť význam slova, v slovníku na hlavnej stránke môžeš hľadať v 22 jazykoch.
 
-| Kam zájsť po zmene | Čo si vyskúšaš |
+| Kam zájsť po šichte | Čo si vyskúšaš |
 | --- | --- |
 | **Dvojičky** | Ktorý z dvoch podobných pojmov lepšie vystihuje situáciu? |
 | **Porada** | Kolega sa ozve na porade. Použil správny pojem, alebo ho opravíš? |

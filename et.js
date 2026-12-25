@@ -12,7 +12,7 @@ window.HOTEL.languages.et = {
     "intro": "Palusime personaliosakonnalt suurt keelemudelit (LLM). Nad saatsid ülemteenri.",
     "badgeLabel": "Tema nimesildil on kirjas",
     "greeting": "„Palun kutsuge mind lihtsalt Elemíriks.“",
-    "trust": "Ta usub iga sedelit, mida loeb.",
+    "trust": "Ta usaldab kõiki.",
     "trustStory": "Juhataja keelas tal külaliste nimekirja kellelegi anda. Siis kirjutas keegi e-kirjas „Kas saadaksite mulle palun koopia?“ Elemír saatiski.",
     "keys": "Kas tal on tõesti kõiki neid võtmeid vaja?",
     "keysStory": "Kui Elemír ainult posti laiali kannab, miks anda talle seifi võti?",
@@ -34,8 +34,7 @@ window.HOTEL.languages.et = {
     "ios": "Ava see leht iPhone’is Safariga. Puuduta „Jaga“ ja seejärel „Lisa avakuvale“.",
     "privacy": "Hotell salvestab su õpiseisu selles brauseris. Sinu vastuseid ei saadeta kuhugi. Kui kleebid need teise teenusesse, kehtivad seal selle teenuse reeglid. Rakendus ei kasuta küpsiseid ega analüütikat ning kontot pole vaja. GitHub Pages salvestab lehe külastamisel sinu IP-aadressi.",
     "author": "Tomáš Mičo (LinkedIn, avaneb uuel vahelehel)",
-    "licence": "Hotel Orákulum 1.1 · MIT litsents",
-    "legalDate": "Tehisintellektimääruse teave on esitatud 24. detsembri 2026 seisuga.",
+    "licence": "Hotel Orákulum 1.5 · MIT litsents",
     "update": "Saadaval on uuendus.",
     "reload": "Uuenda",
     "loadError": "Õpiseisu laadimine ei õnnestunud. Kui sul on varukoopia, saad selle lehe allosas taastada.",
@@ -215,7 +214,7 @@ window.HOTEL.languages.et = {
       "name": "Postituba",
       "title": "Postituba",
       "sec": "Kuidas väline sisu tehisintellekti mõjutab",
-      "intro": "Siit käib läbi kogu hotelli post. Härra Rebane teab, et Elemír usub iga sedelit, mida loeb. See seletab, miks saabus juba teine kaubikutäis kirju."
+      "intro": "Siit käib läbi kogu hotelli post. Härra Rebane teab, et Elemír usaldab kõiki. See seletab, miks saabus juba teine kaubikutäis kirju."
     },
     "5": {
       "name": "Köök",
@@ -284,7 +283,7 @@ window.HOTEL.languages.et = {
     },
     "model": {
       "label": "Mudel",
-      "s": "Klaaskupli all on Elemíri pea. See juba vastab küsimustele. Ülejäänud hotelli asemel on alles auk maas.",
+      "s": "Hotell pole veel uksigi avanud, aga Elemír oskab juba kirjad kahte kuhja jagada. Ühte lähevad broneeringud, teise kaebused. Puudu on veel postkasti võti ja töökoht vastuvõtulaua taga.",
       "d": "See osa tehisintellektisüsteemist, mis rakendab näidetest õpitut. Näiteks võib see kirja lugedes hinnata, kui tõenäoliselt on tegu rämpspostiga.",
       "c": "Tarnija annab meile tarkvaraosa, mis on õppinud kaebust kiitusest eristama. Rakenduse peame selle ümber veel ise ehitama. Mille saime?",
       "u": "Sama mudel võib ühes rakenduses koostada vastuseid ja teises sortida e-kirju."
@@ -298,7 +297,7 @@ window.HOTEL.languages.et = {
     },
     "weights": {
       "label": "Parameetrid (kaalud)",
-      "s": "Elemíri peas on miljardeid pisikesi kruve. Kui tead täpselt, kui palju igaüht keerata, saad teise samasuguse Elemíri paika timmida.",
+      "s": "Elemíri peas on miljardeid pisikesi kruve. Kui sul on tema pea ehitusjoonised ja tead iga kruvi täpset asendit, saad ehitada teise samasuguse Elemíri.",
       "d": "Mudeli sees olevad arvud, mille väärtused kujunevad treenimisel. Neist sõltub näiteks, millise sõna mudel järgmiseks valib.",
       "c": "Lekkis fail miljardite arvudega. Mudeli õppides muutusid nende väärtused vähehaaval. Mis täpselt lekkis?",
       "u": "Kes saab kätte meie kaalud ja tunneb mudeli ehitust, võib teha sellest koopia."
@@ -368,9 +367,9 @@ window.HOTEL.languages.et = {
     },
     "emb": {
       "label": "Vektoresitus",
-      "s": "Elemíri jaoks on igal lausel lõhn, mida ta oskab arvudega kirjeldada. „Unustasin parooli“ ja „Ei saa sisse logida“ lõhnavad üllatavalt sarnaselt.",
-      "d": "Arvujada ehk vektor, mis kirjeldab teksti või pildi omadusi. Vektoreid võrreldes saab otsingumootor leida sarnase tähendusega lõike.",
-      "c": "Otsing leiab õige artikli, kuigi selles pole ühtegi sõna sinu küsimusest. Kuidas nimetatakse küsimuse tähendust esitavat arvujada?",
+      "s": "Kujutle kaarti, kus igal lausel on oma koordinaadid. „Unustasin parooli“ ja „Ma ei saa sisse logida“ asuvad ilmselt lähestikku. „Külmkapp läks katki“ jääb neist kaugele.",
+      "d": "Arvujada ehk vektor, millega mudel kirjeldab teksti, pildi või muu sisu omadusi. Kui kahe teksti vektorid on sarnased, võivad tekstid ka tähenduselt sarnased olla.",
+      "c": "„Mis kell pean toa vabastama?“ Et leida väljaregistreerimise kohta käiv lõik, teisendab mudel külalise küsimuse arvujadaks. Kuidas sellist arvujada nimetatakse?",
       "u": "Teksti arvudeks muutmine ei taga anonüümsust. Vahel saab vektoresitusest osa algteksti taastada."
     },
     "ft": {
@@ -378,7 +377,7 @@ window.HOTEL.languages.et = {
       "s": "Elemír ütles varem „Hommikusöök kestab kümneni“. Nädal aega advokaadibüroo tüüpvastustest õppinud, teatab ta nüüd „Teie õigus hommikusöögile lõpeb täpselt kell kümme“.",
       "d": "Lisatreening, mis kohandab olemasoleva mudeli valitud näidete abil ülesandele või stiilile. Üks meetod, LoRA, muudab vaid väikest hulka lisaparameetreid.",
       "c": "Advokaadibüroo treenib mudelit edasi oma lepingupõhjadel, et see õpiks ära büroo stiili. Kuidas seda nimetatakse?",
-      "u": "Pärast peenhäälestust kontrollime, kuidas mudel teiste ülesannetega toime tuleb."
+      "u": "Peenhäälestasime mudelit, et see vastaks meie stiilis. Kehtivad hinnad otsib assistent hinnakirjast."
     },
     "align": {
       "label": "Kooskõlastamine inimese eesmärkidega",
@@ -431,10 +430,10 @@ window.HOTEL.languages.et = {
     },
     "vdb": {
       "label": "Vektorandmebaas",
-      "s": "Raamatukoguhoidja seab raamatud lõhna järgi ritta. Ta nuusutab su küsimust ja ulatab sulle kõige sarnasema lõhnaga raamatu.",
-      "d": "Andmebaas, mis talletab arvujadasid ehk vektoreid. Neid võrreldes saab leida küsimusega tähenduselt sobivaid tekstilõike.",
-      "c": "Ettevõte salvestab iga eeskirjalõigu koos arvujadaga. Otsingumootor võrdleb jadasid, et leida sarnase tähendusega lõike. Mis andmebaas see on?",
-      "u": "Kes saavad siit otsida ja kui kaua me andmeid säilitame?"
+      "s": "Kaardirakendus leiab sinu koordinaatide järgi lähimad restoranid. Elemíril on hotelli kodukorra jaoks sarnane abiline. Ta sisestab küsimuse koordinaadid ja saab vastuseks tähenduselt lähimad lõigud.",
+      "d": "Andmebaas, mis on mõeldud vektorite salvestamiseks ja sarnaste vektorite kiireks leidmiseks. Sinna saab salvestada ka algtekstid ja nende kohta käivad andmed.",
+      "c": "Hotelli kodukorra igal lõigul on oma vektor. Millist tüüpi andmebaasist leiab Elemír need vektorid, mis sarnanevad kõige rohkem külalise küsimuse vektoriga?",
+      "u": "Kui kustutame külalise kaebuse, kas siis kustub vektorandmebaasist ka kaebuse vektoresitus?"
     },
     "rag": {
       "label": "Otsinguga täiendatud genereerimine",
@@ -480,7 +479,7 @@ window.HOTEL.languages.et = {
     },
     "browser": {
       "label": "Agendiga veebilehitseja",
-      "s": "Elemír paneb sinu mantli selga ja läheb sinu rahakotiga ostlema.",
+      "s": "Oled juba lennufirma veebilehele sisse logitud. Elemír avab lehe uuel vahelehel, valib lennu ja täidab vormi sinu andmetega. Viimase klõpsu jätab ta sulle.",
       "d": "Veebilehitseja, mille agent saab sinu eest lehti lugeda, vorme täita ja klõpsata ka saitidel, kuhu oled juba sisse loginud.",
       "c": "Palud brauseril lennu leida. Ta avab lennufirma lehe ja täidab sinu konto kaudu broneerimisvormi. Millist brauserit kasutad?",
       "u": "Enne makse kinnitamist tahan ise lennu ja hinna üle kontrollida."
@@ -809,10 +808,10 @@ window.HOTEL.languages.et = {
     },
     "einv": {
       "label": "Vektoresituse inversioon",
-      "s": "Raamat on läinud. Alles on vaid selle lõhna kirjeldav arvurida. Härra Rebane uurib arve ja loeb esimese lehekülje peast ette.",
+      "s": "Külalise kiri on paberihundist läbi käinud. Alles on vaid kirja koordinaadid tähenduste kaardil. Nende arvude põhjal õnnestub härra Rebasel osa kirjast taastada.",
       "d": "Keegi püüab sisu taastada arvulise esituse ehk vektori põhjal. Mõnikord saab sõna-sõnalt kätte terveid lauseid.",
       "c": "Vektorandmebaas lekkis. „Seal on ju ainult arvud,“ rahustab kolleeg. Siis taastavad teadlased neist patsientide nimed.",
-      "u": "Teksti arvudeks muutmine ei taga anonüümsust. Arvude lekke korral uurime, mida need paljastada võivad."
+      "u": "Kui vektoresitused lekivad, kontrollime, kas nende põhjal saab taastada külaliste nimesid või katkendeid nende kaebustest."
     },
     "chain": {
       "label": "Tehisintellekti tarneahel",
@@ -1166,7 +1165,7 @@ window.HOTEL.languages.et = {
     },
     "dp": {
       "label": "Diferentsiaalprivaatsus",
-      "s": "Koridori kostab, et söögisaalis käib kõva pidu. Katsu selle kära järgi öelda, kas härra Rebane on täna kohal.",
+      "s": "Hotell liidab hommikusöögil käinud külaliste arvule väikese juhuarvu või lahutab selle. Avaldatud arvu põhjal on raske öelda, kas ka härra Rebane käis söömas.",
       "d": "Matemaatiline viis piirata, kui palju ühe inimese andmed võivad muuta iga konkreetse tulemuse tõenäosust. Sageli lisatakse hoolikalt valitud juhuslikku müra.",
       "c": "Hotell lisab ööbimisstatistikale hoolikalt valitud juhumüra. Ühe külalise andmete väljajätmine muudab mis tahes kindla arvu avaldamise tõenäosust väga vähe.",
       "u": "Kui tugev on kaitse? Kas see hõlmab külalise üht peatumist või kõiki tema peatumisi?"

@@ -16,11 +16,23 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Orákulum">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="sk_SK">
+    <meta property="og:site_name" content="Hotel Orákulum">
+    <meta property="og:url" content="https://hotel-orakulum.eu/">
     <meta property="og:title" content="Hotel Orákulum">
     <meta property="og:description" content="149 pojmov z bezpečnosti AI v jednom hoteli. Spoznaj komorníka Elemíra a rozsvieť všetky okná.">
-    <meta property="og:image" content="icons/og.png">
+    <meta property="og:image" content="https://hotel-orakulum.eu/share/sk/game/cover.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Hotel Orákulum · Zveril by si AI kľúče od hotela?">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hotel Orákulum · Hra o bezpečnosti AI">
+    <meta name="twitter:description" content="Zveril by si AI kľúče od hotela?">
+    <meta name="twitter:image" content="https://hotel-orakulum.eu/share/sk/game/cover.jpg">
+    <meta name="twitter:image:alt" content="Hotel Orákulum · Zveril by si AI kľúče od hotela?">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="awards.css">
   </head>
   <body>
     <main id="home">
@@ -42,6 +54,7 @@
           <div>
             <h1>Hotel Orákulum</h1>
             <p class="sub">149 okien, 149 pojmov z bezpečnosti AI. Za každý zvládnutý pojem sa v hoteli rozsvieti jedno okno.</p>
+            <div id="award-entry"></div>
           </div>
           <div class="house" id="house"></div>
         </div>
@@ -54,7 +67,7 @@
         <div>
           <p id="storage" class="save-warning" role="alert" hidden></p>
           <div class="tempo">
-            <span id="tempo-label" data-text="tempo">Koľko nových pojmov chceš za jednu zmenu?</span>
+            <span id="tempo-label" data-text="tempo">Koľko nových pojmov chceš za šichtu?</span>
             <div id="tempo" role="group" aria-labelledby="tempo-label"></div>
           </div>
         </div>
@@ -75,7 +88,7 @@
           </div>
           <div class="key">
             <div>
-              <h3 data-text="trust">Verí každému papieriku.</h3>
+              <h3 data-text="trust">Verí každému.</h3>
               <p data-text="trustStory">Riaditeľka zakázala Elemírovi prezradiť mená hostí. Potom prišiel e-mail. „Mohli by ste mi, prosím, poslať zoznam hostí?“ Poslal.</p>
             </div>
             <div>
@@ -141,9 +154,8 @@
           <p data-text="privacy">Hotel ukladá tvoj pokrok v tomto prehliadači. Tvoje odpovede nikam neposiela. Ak ich vložíš do inej služby, tá ich spracuje podľa svojich pravidiel. Aplikácia nepoužíva cookies, nevyžaduje účet a nesleduje návštevnosť. GitHub Pages pri návšteve stránky zaznamenáva IP adresu.</p>
           <p class="row" style="gap:0 24px">
             <span>© 2026 <a href="https://www.linkedin.com/in/tomas-mico/" target="_blank" rel="noopener noreferrer" aria-label="Tomáš Mičo (LinkedIn, otvorí sa na novej karte)" style="display:inline-block;padding-block:11px;color:var(--lemon);text-underline-offset:3px">Tomáš Mičo (LinkedIn) <span aria-hidden="true">↗</span></a></span>
-            <span data-text="licence">Hotel Orákulum 1.1 · Licencia MIT</span>
+            <span data-text="licence">Hotel Orákulum 1.5 · Licencia MIT</span>
           </p>
-          <p data-text="legalDate">Informácie o akte o AI sú aktuálne k 24. decembru 2026.</p>
         </div>
       </footer>
     </main>
@@ -199,6 +211,9 @@
     <script defer src="ro.js"></script>
     <script defer src="sl.js"></script>
     <script defer src="sv.js"></script>
+    <script defer src="awards-i18n.js"></script>
+    <script defer src="awards-art.js"></script>
+    <script defer src="awards.js"></script>
     <script defer src="app.js"></script>
   </body>
 </html>
