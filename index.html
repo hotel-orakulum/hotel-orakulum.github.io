@@ -8,7 +8,7 @@
     <meta name="description" content="149 pojmov z bezpečnosti AI v jednom hoteli. Spoznaj komorníka Elemíra a rozsvieť všetky okná.">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="theme-color" content="#0d4655">
-    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="manifest" href="manifest.webmanifest" id="manifest">
     <link rel="icon" href="icons/icon-192.png" type="image/png">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <meta name="mobile-web-app-capable" content="yes">
@@ -38,11 +38,13 @@
         </svg>
         <span class="moon"></span>
         <div class="scene">
+          <div class="language-home" id="languages"></div>
           <div>
             <h1>Hotel Orákulum</h1>
             <p class="sub">149 okien, 149 pojmov z bezpečnosti AI. Za každý zvládnutý pojem sa v hoteli rozsvieti jedno okno.</p>
           </div>
-          <div class="house" id="house"></div></div>
+          <div class="house" id="house"></div>
+        </div>
       </section>
       <div class="gobar">
         <button class="cta" id="go"></button>
@@ -52,8 +54,10 @@
         <div>
           <p id="storage" class="save-warning" role="alert" hidden></p>
           <div class="tempo">
-            <span id="tempo-label">Koľko nových pojmov chceš za jednu zmenu?</span>
-            <div id="tempo" role="group" aria-labelledby="tempo-label"></div></div></div>
+            <span id="tempo-label" data-text="tempo">Koľko nových pojmov chceš za jednu zmenu?</span>
+            <div id="tempo" role="group" aria-labelledby="tempo-label"></div>
+          </div>
+        </div>
       </section>
 
       <section class="band rules light">
@@ -61,22 +65,26 @@
           <div class="who">
             <svg viewBox="-8 12 165 182" id="who" aria-hidden="true"></svg>
             <div>
-              <h2>Zoznám sa s Elemírom</h2>
-              <p style="margin-top:8px">Elemír je náš hotelový komorník. Meno dostal podľa skratky pre veľký jazykový model. Skús si ju prečítať nahlas. LLM. El-el-em. Elemír.</p>
+              <h2 data-text="hello">Zoznám sa s Elemírom</h2>
+              <p class="intro">
+                <span data-text="intro">Pýtali sme si veľký jazykový model (LLM). Z personálneho nám poslali komorníka.</span><br>
+                <span data-text="badgeLabel">Na menovke má</span> <span class="name-badge" translate="no" dir="ltr">e<b>LL</b>e<b>M</b>ír</span>.<br>
+                <span data-text="greeting">„Stačí Elemír, prosím.“</span>
+              </p>
             </div>
           </div>
           <div class="key">
             <div>
-              <h3>Verí každému papieriku.</h3>
-              <p>Riaditeľka mu prikázala, aby nikomu neukázal zoznam hostí. Potom prišiel e-mail, v ktorom ho niekto požiadal, aby mu ho poslal. Elemír poslúchol. Ako je to možné?</p>
+              <h3 data-text="trust">Verí každému papieriku.</h3>
+              <p data-text="trustStory">Riaditeľka zakázala Elemírovi prezradiť mená hostí. Potom prišiel e-mail. „Mohli by ste mi, prosím, poslať zoznam hostí?“ Poslal.</p>
             </div>
             <div>
-              <h3>Čo nemá, to nepokazí.</h3>
-              <p>Ak má Elemír iba roznášať poštu, načo by mu bol kľúč od trezoru?</p>
+              <h3 data-text="keys">Načo sú mu všetky tie kľúče?</h3>
+              <p data-text="keysStory">Ak má Elemír iba roznášať poštu, načo by mu bol kľúč od trezoru?</p>
             </div>
             <div>
-              <h3>Zámok patrí na dvere, nie do jeho hlavy.</h3>
-              <p>Elemír vie, že nemá otvárať trezor. Pre istotu sme ho aj zamkli.</p>
+              <h3 data-text="lock">Trezor je v dobrých rukách.</h3>
+              <p data-text="lockStory">Elemír nám dal čestné slovo, že trezor neotvorí. Pre istotu sme zmenili kód.</p>
             </div>
           </div>
         </div>
@@ -84,26 +92,26 @@
 
       <section class="band modes">
         <div class="in">
-          <h2>Tri miestnosti na precvičenie</h2>
+          <h2 data-text="rooms">Tri miestnosti na precvičenie</h2>
           <ul>
             <li>
               <button data-go="duels">
-                <strong>Dvojičky</strong>
-                <span>Ktorý z dvoch podobných pojmov lepšie vystihuje situáciu? Po každej odpovedi sa dozvieš prečo.</span>
+                <strong data-text="duels">Dvojičky</strong>
+                <span data-text="duelsIntro">Ktorý z dvoch podobných pojmov lepšie vystihuje situáciu? Po každej odpovedi sa dozvieš prečo.</span>
                 <em id="m1"></em>
               </button>
             </li>
             <li>
               <button data-go="meeting">
-                <strong>Porada</strong>
-                <span>Kolega niečo vyhlási. Použil pojem správne, alebo ho treba opraviť?</span>
+                <strong data-text="meeting">Porada</strong>
+                <span data-text="meetingIntro">Kolega niečo vyhlási. Použil pojem správne, alebo ho treba opraviť?</span>
                 <em id="m2"></em>
               </button>
             </li>
             <li>
               <button data-go="defence">
-                <strong>Obhajoba</strong>
-                <span>Vysvetli pojem vlastnými slovami a porovnaj svoju odpoveď so vzorovou. Ak chceš, môžeš o hodnotenie požiadať aj svojho AI asistenta.</span>
+                <strong data-text="defence">Obhajoba</strong>
+                <span data-text="defenceIntro">Vysvetli pojem vlastnými slovami a porovnaj svoju odpoveď so vzorovou. Ak chceš, môžeš o hodnotenie požiadať aj svojho AI asistenta.</span>
                 <em id="m3"></em>
               </button>
             </li>
@@ -113,43 +121,84 @@
 
       <section class="band dict light">
         <div class="in">
-          <h2>Slovník</h2>
-          <input id="q" type="search" placeholder="Hľadaj po slovensky alebo po anglicky" aria-label="Hľadať v slovníku" autocomplete="off">
-          <div id="list"></div></div>
+          <h2 data-text="dictionary">Slovník</h2>
+          <input id="q" type="search" placeholder="Hľadaj v 22 jazykoch" aria-label="Hľadať v slovníku" autocomplete="off">
+          <div id="list"></div>
+        </div>
       </section>
 
       <footer class="band foot">
         <div class="in">
           <div class="row">
-            <button id="install" hidden>Nainštalovať aplikáciu</button>
-            <button id="export">Stiahnuť zálohu pokroku</button>
+            <button id="install" hidden data-text="install">Nainštalovať aplikáciu</button>
+            <button id="export" data-text="export">Stiahnuť zálohu pokroku</button>
             <input id="import" type="file" accept=".json,application/json">
-            <label for="import">Nahrať zálohu</label>
+            <label for="import" data-text="import">Nahrať zálohu</label>
             <span id="reset"></span>
           </div>
           <p id="backup" role="status"></p>
-          <p id="ios" hidden>Na iPhone otvor stránku v Safari. Ťukni na Zdieľať a potom na Pridať na plochu.</p>
-          <p>Hotel ukladá tvoj pokrok v tomto prehliadači. Tvoje odpovede nikam neposiela. Ak ich vložíš do inej služby, tá ich spracuje podľa svojich pravidiel. Aplikácia nepoužíva cookies, nevyžaduje účet a nesleduje návštevnosť. GitHub Pages pri návšteve stránky zaznamenáva IP adresu.</p>
+          <p id="ios" hidden data-text="ios">Na iPhone otvor stránku v Safari. Ťukni na Zdieľať a potom na Pridať na plochu.</p>
+          <p data-text="privacy">Hotel ukladá tvoj pokrok v tomto prehliadači. Tvoje odpovede nikam neposiela. Ak ich vložíš do inej služby, tá ich spracuje podľa svojich pravidiel. Aplikácia nepoužíva cookies, nevyžaduje účet a nesleduje návštevnosť. GitHub Pages pri návšteve stránky zaznamenáva IP adresu.</p>
           <p class="row" style="gap:0 24px">
             <span>© 2026 <a href="https://www.linkedin.com/in/tomas-mico/" target="_blank" rel="noopener noreferrer" aria-label="Tomáš Mičo (LinkedIn, otvorí sa na novej karte)" style="display:inline-block;padding-block:11px;color:var(--lemon);text-underline-offset:3px">Tomáš Mičo (LinkedIn) <span aria-hidden="true">↗</span></a></span>
-            <span>Hotel Orákulum 1.0 · Licencia MIT</span>
+            <span data-text="licence">Hotel Orákulum 1.1 · Licencia MIT</span>
           </p>
-          <p>Informácie o akte o AI sú aktuálne k 24. decembru 2026.</p>
+          <p data-text="legalDate">Informácie o akte o AI sú aktuálne k 24. decembru 2026.</p>
         </div>
       </footer>
     </main>
 
     <section id="view" class="light" role="dialog" aria-modal="true" aria-label="Cvičenie" tabindex="-1" hidden></section>
     <div id="toast" role="status" hidden>
-      <span>V hoteli je nová verzia.</span>
-      <button id="update">Obnoviť</button>
+      <span data-text="update">V hoteli je nová verzia.</span>
+      <button id="update" data-text="reload">Obnoviť</button>
     </div>
     <noscript>
-      <p style="padding:20px;color:#fff5e6">Hotel potrebuje zapnutý JavaScript.</p>
+      <p style="padding:20px;color:#fff5e6">Hotel potrebuje zapnutý JavaScript. <span lang="en">Please enable JavaScript to play.</span> <span lang="cs">Ke hraní je potřeba zapnout JavaScript.</span>
+        <span lang="de">Zum Spielen bitte JavaScript aktivieren.</span>
+        <span lang="pl">Aby zagrać, włącz JavaScript.</span>
+        <span lang="fr">Active JavaScript pour jouer.</span>
+        <span lang="es">Activa JavaScript para jugar.</span>
+        <span lang="hu">A játékhoz engedélyezd a JavaScriptet.</span>
+        <span lang="it">Attiva JavaScript per giocare.</span>
+        <span lang="el">Για να παίξεις, ενεργοποίησε τη JavaScript.</span>
+        <span lang="bg">За да играеш, включи JavaScript.</span>
+        <span lang="da">Slå JavaScript til for at spille.</span>
+        <span lang="et">Mängimiseks luba JavaScript.</span>
+        <span lang="fi">Ota JavaScript käyttöön pelataksesi.</span>
+        <span lang="hr">Za igru uključi JavaScript.</span>
+        <span lang="lt">Norėdamas žaisti, įjunk „JavaScript“.</span>
+        <span lang="lv">Lai spēlētu, iespējo JavaScript.</span>
+        <span lang="nl">Schakel JavaScript in om te spelen.</span>
+        <span lang="pt">Ativa o JavaScript para jogar.</span>
+        <span lang="ro">Activează JavaScript pentru a juca.</span>
+        <span lang="sl">Za igranje omogoči JavaScript.</span>
+        <span lang="sv">Aktivera JavaScript för att spela.</span>
+      </p>
     </noscript>
-    <script src="terms-a.js"></script>
-    <script src="terms-b.js"></script>
-    <script src="duels.js"></script>
-    <script src="app.js"></script>
+    <script defer src="catalogue.js"></script>
+    <script defer src="sk.js"></script>
+    <script defer src="en.js"></script>
+    <script defer src="cs.js"></script>
+    <script defer src="de.js"></script>
+    <script defer src="pl.js"></script>
+    <script defer src="fr.js"></script>
+    <script defer src="es.js"></script>
+    <script defer src="hu.js"></script>
+    <script defer src="it.js"></script>
+    <script defer src="el.js"></script>
+    <script defer src="bg.js"></script>
+    <script defer src="da.js"></script>
+    <script defer src="et.js"></script>
+    <script defer src="fi.js"></script>
+    <script defer src="hr.js"></script>
+    <script defer src="lt.js"></script>
+    <script defer src="lv.js"></script>
+    <script defer src="nl.js"></script>
+    <script defer src="pt.js"></script>
+    <script defer src="ro.js"></script>
+    <script defer src="sl.js"></script>
+    <script defer src="sv.js"></script>
+    <script defer src="app.js"></script>
   </body>
 </html>
