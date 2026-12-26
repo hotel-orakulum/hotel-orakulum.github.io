@@ -139,6 +139,6 @@ Otvor [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Lokálna kópia má vlas
 
 ---
 
-© 2026 Tomáš Mičo · [Licencia MIT](LICENSE)
+© 2026 Tomáš Mičo · [Kód pod licenciou MIT](LICENSE) · [English narration credits](AUDIO.md)
 
 Písma [Jost](fonts/OFL-Jost.txt) a [Limelight](fonts/OFL-Limelight.txt) sú dostupné pod licenciou SIL Open Font License 1.1.
