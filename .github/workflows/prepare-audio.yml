@@ -1,0 +1,57 @@
+name: Verify release recordings
+on:
+  push:
+    branches: [release/dabing-20261228]
+    paths: ['.github/workflows/prepare-audio.yml']
+permissions:
+  contents: write
+jobs:
+  prepare:
+    if: github.repository == 'hotel-orakulum/hotel-orakulum.github.io' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: gthbmc/hotel-orakulum-preview
+          ref: 24e1a60d3ea4103123435575f4fcf97bdda625d1
+          path: candidate
+          persist-credentials: false
+          sparse-checkout: |
+            speech
+            about
+      - name: Copy only approved tracks and validate hashes
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, shutil, re
+          from pathlib import Path
+          source=Path('candidate')
+          tracks=json.loads((source/'speech-index.js').read_text().split('=',1)[1].split(';')[0])
+          for lang,count in [('sk',1189),('en',1004)]:
+              track=tracks[lang]
+              assert len(track['clips'])==count
+              packs=[]
+              for h,n in track['packs']:
+                  assert re.fullmatch('[a-f0-9]{64}',h)
+                  path=Path('speech')/(h[:20]+'.bin')
+                  data=(source/path).read_bytes()
+                  assert len(data)==n and hashlib.sha256(data).hexdigest()==h
+                  path.write_bytes(data)
+                  packs.append(data)
+              out=Path('speech/direct')/lang
+              out.mkdir(parents=True,exist_ok=True)
+              for k,(i,a,n) in track['clips'].items():
+                  assert re.fullmatch('[a-zA-Z0-9._-]+', k)
+                  path=out/(k+'.mp3')
+                  b=packs[i][a:a+n]
+                  assert len(b)==n and b.startswith(b'ID3') and b==(source/path).read_bytes()
+                  path.write_bytes(b)
+              demo=Path('about/breakfast'+('-sk' if lang=='sk' else '')+'.mp3')
+              assert (source/demo).read_bytes()==(out/'terms.ft.s.mp3').read_bytes()
+              demo.write_bytes((source/demo).read_bytes())
+              print(lang,len(packs),count)
+          PY
+          git add -- speech/ about/breakfast.mp3 about/breakfast-sk.mp3
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Stage verified Slovak and English voice assets'
+          git push origin HEAD:refs/heads/release/dabing-20261228
