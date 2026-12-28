@@ -1,0 +1,30 @@
+name: Check live Hotel audio
+on:
+  push:
+    branches: [release/dabing-20261228]
+    paths: ['.github/workflows/check-live.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 2e90d72282f5e59d866bb6c3e332517f7ec3e308
+          persist-credentials: false
+      - name: Wait for published 1.7 and compare files
+        run: |
+          for i in {1..42}; do
+            if curl -fsS --max-time 10 "https://hotel-orakulum.eu/sw.js?release=1.7.2&check=$i" | cmp -s - sw.js; then break; fi
+            sleep 7
+          done
+          python3 _checks/published.py
+      - name: Check both languages on the live origin with mobile browser engines
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium webkit
+          sed -i "s|  base='http://127.*|  base='https://hotel-orakulum.eu/'|" _checks/touch.py
+          grep "base='https://hotel-orakulum.eu/'" _checks/touch.py
+          python3 _checks/touch.py
