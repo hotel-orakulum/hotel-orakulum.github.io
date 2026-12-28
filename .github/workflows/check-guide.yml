@@ -1,0 +1,35 @@
+name: Verify public guide and sharing metadata
+on:
+  push:
+    branches: [release/landing-audio-22]
+    paths: ['.github/workflows/check-guide.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python3 - <<'PY'
+          import urllib.request as u,time,pathlib,concurrent.futures as cf
+          P=pathlib.Path
+          paths=[P('index.html'),P('about/index.html'),P('sw.js'),P('awards-i18n.js'),*P('about').glob('??/index.html'),*P('share').glob('??/index.html')]
+          assert len(paths)==48
+          def check(p):
+              for i in range(6):
+                  try:
+                      url='https://hotel-orakulum.eu/'+str(p).removesuffix('index.html')+'?check=fbb4387-'+str(i)
+                      if u.urlopen(url,timeout=12).read()==p.read_bytes(): return True
+                  except OSError: pass
+                  time.sleep(8)
+              print('Mismatch',p)
+              return False
+          with cf.ThreadPoolExecutor(5) as pool:
+              results=list(pool.map(check,paths))
+          print(sum(results),'of 48 matched')
+          assert all(results)
+          PY
