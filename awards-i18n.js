@@ -48,7 +48,7 @@ window.HOTEL.awards = {
     "error": "Súbor sa nepodarilo vytvoriť.",
     "open": "Otvoriť certifikát",
     "headline": "Bezpečnosť AI a riadenie rizík",
-    "description": "Ako funguje AI, ako sa dá zneužiť a ako riadiť jej riziká? 149 pojmov v hre pre DPO, právnikov, ľudí z IT, bezpečnosti, compliance aj nákupu."
+    "description": "Ako funguje AI a ako sa dá zneužiť? 149 pojmov v jednej hre. Text v 22 jazykoch, dabing v slovenčine a angličtine."
   },
   "en": {
     "k": [
@@ -99,7 +99,7 @@ window.HOTEL.awards = {
     "error": "Couldn’t create the file.",
     "open": "Open certificate",
     "headline": "AI security and governance",
-    "description": "How does AI work, how can it be misused and how do you manage the risks? A game covering 149 concepts for privacy, legal, IT, security, compliance and procurement teams."
+    "description": "How does AI work and how can it be misused? One game, 149 concepts. Read in 22 languages and listen in English or Slovak."
   },
   "bg": {
     "k": [
@@ -150,7 +150,7 @@ window.HOTEL.awards = {
     "error": "Файлът не беше създаден.",
     "open": "Отвори удостоверението",
     "headline": "Сигурност и управление на ИИ",
-    "description": "Как работи ИИ и как може да се злоупотреби с него? Запознай се със 149 понятия в игра за юристи и специалисти по защита на данните, ИТ, съответствие и снабдяване."
+    "description": "Как работи ИИ и какво може да се обърка? 149 понятия в една игра. Текст на 22 езика и дублаж на английски и словашки."
   },
   "cs": {
     "k": [
@@ -201,7 +201,7 @@ window.HOTEL.awards = {
     "error": "Soubor se nepodařilo vytvořit.",
     "open": "Otevřít certifikát",
     "headline": "Bezpečnost a řízení AI",
-    "description": "Jak AI funguje a kde hrozí zneužití? Poznej 149 pojmů v hotelové hře pro právníky, pověřence pro ochranu osobních údajů i specialisty na IT, compliance a nákup."
+    "description": "Jak AI funguje a co se může pokazit? 149 pojmů v jedné hře. Text ve 22 jazycích, dabing ve slovenštině a angličtině."
   },
   "hr": {
     "k": [
@@ -252,7 +252,7 @@ window.HOTEL.awards = {
     "error": "Nije moguće izraditi datoteku.",
     "open": "Otvori potvrdu",
     "headline": "Sigurnost AI-ja i upravljanje njime",
-    "description": "Kako radi umjetna inteligencija i kako je netko može zloupotrijebiti? Upoznaj 149 pojmova u igri za stručnjake za zaštitu podataka, pravo, IT, usklađenost i nabavu."
+    "description": "Kako radi AI i što može poći po zlu? 149 pojmova u jednoj igri. Tekst na 22 jezika, glasovi na engleskom i slovačkom."
   },
   "hu": {
     "k": [
@@ -303,7 +303,7 @@ window.HOTEL.awards = {
     "error": "Nem sikerült létrehozni a fájlt.",
     "open": "Tanúsítvány megnyitása",
     "headline": "Az MI biztonsága és irányítása",
-    "description": "Hogyan működik az MI, és hogyan lehet visszaélni vele? Ismerj meg 149 fogalmat az adatvédelem, a jog, az IT, a megfelelés és a beszerzés szakembereinek szóló játékban."
+    "description": "Hogyan működik az MI, és mi romolhat el? 149 fogalom egy játékban. Szöveg 22 nyelven, szinkron angolul és szlovákul."
   },
   "pl": {
     "k": [
@@ -354,7 +354,7 @@ window.HOTEL.awards = {
     "error": "Nie udało się utworzyć pliku.",
     "open": "Otwórz zaświadczenie",
     "headline": "Bezpieczeństwo AI i zarządzanie ryzykiem",
-    "description": "Jak działa AI i jak można jej nadużyć? Poznaj 149 pojęć w hotelowej grze dla prawników, inspektorów ochrony danych i specjalistów od IT, compliance i zakupów."
+    "description": "Jak działa AI i co może pójść nie tak? 149 pojęć w jednej grze. Tekst w 22 językach, dubbing po angielsku i słowacku."
   },
   "ro": {
     "k": [
@@ -405,7 +405,7 @@ window.HOTEL.awards = {
     "error": "Fișierul nu a putut fi creat.",
     "open": "Deschide certificatul",
     "headline": "Securitatea și guvernanța IA",
-    "description": "Cum funcționează IA și cum poate fi folosită abuziv? Descoperă 149 de concepte într-un joc pentru specialiști în protecția datelor, drept, IT, conformitate și achiziții."
+    "description": "Cum funcționează IA și ce poate merge prost? 149 de concepte într-un singur joc. Text în 22 de limbi și dublaj în engleză și slovacă."
   },
   "sl": {
     "k": [
@@ -456,7 +456,7 @@ window.HOTEL.awards = {
     "error": "Datoteke ni bilo mogoče ustvariti.",
     "open": "Odpri potrdilo",
     "headline": "Varnost in upravljanje umetne inteligence",
-    "description": "Kako deluje umetna inteligenca in kako jo je mogoče zlorabiti? Spoznaj 149 pojmov v igri za pravnike in strokovnjake za varstvo podatkov, IT, skladnost in nabavo."
+    "description": "Kako deluje UI in kaj gre lahko narobe? 149 pojmov v eni igri. Besedilo v 22 jezikih, glasovi v angleščini in slovaščini."
   },
   "de": {
     "k": [
@@ -507,7 +507,7 @@ window.HOTEL.awards = {
     "error": "Die Datei konnte nicht erstellt werden.",
     "open": "Zertifikat öffnen",
     "headline": "KI-Sicherheit und Governance",
-    "description": "Wie funktioniert KI und wie lässt sie sich missbrauchen? Ein Lernspiel mit 149 Begriffen für Fachleute aus Datenschutz, Recht, IT, Compliance und Einkauf."
+    "description": "Wie funktioniert KI und wo liegen die Risiken? 149 Begriffe in einem Spiel. Texte in 22 Sprachen, Ton auf Englisch und Slowakisch."
   },
   "fr": {
     "k": [
@@ -558,7 +558,7 @@ window.HOTEL.awards = {
     "error": "Impossible de créer le fichier.",
     "open": "Ouvrir l’attestation",
     "headline": "Sécurité et gouvernance de l’IA",
-    "description": "Comment fonctionne l’IA et comment peut-on la détourner ? Un jeu de 149 notions pour les DPO, juristes et spécialistes de l’informatique, de la conformité et des achats."
+    "description": "Comment fonctionne l’IA et où sont les risques ? 149 notions dans un seul jeu. Texte en 22 langues et doublage en anglais et en slovaque."
   },
   "es": {
     "k": [
@@ -609,7 +609,7 @@ window.HOTEL.awards = {
     "error": "No se ha podido crear el archivo.",
     "open": "Abrir certificado",
     "headline": "Seguridad y gobernanza de la IA",
-    "description": "¿Cómo funciona la IA y qué riesgos entraña? Un juego con 149 conceptos para profesionales de la privacidad, el derecho, la informática, el cumplimiento y las compras."
+    "description": "¿Cómo funciona la IA y qué puede salir mal? 149 conceptos en un solo juego. Texto en 22 idiomas y doblaje en inglés y eslovaco."
   },
   "it": {
     "k": [
@@ -660,7 +660,7 @@ window.HOTEL.awards = {
     "error": "Impossibile creare il file.",
     "open": "Apri attestato",
     "headline": "Sicurezza e governance dell’IA",
-    "description": "Come funziona l’IA e quali rischi comporta? Un gioco con 149 concetti per DPO, avvocati e professionisti di informatica, compliance e acquisti."
+    "description": "Come funziona l’IA e cosa può andare storto? 149 concetti in un solo gioco. Testi in 22 lingue e doppiaggio in inglese e slovacco."
   },
   "pt": {
     "k": [
@@ -711,7 +711,7 @@ window.HOTEL.awards = {
     "error": "Não foi possível criar o ficheiro.",
     "open": "Abrir certificado",
     "headline": "Segurança e governação da IA",
-    "description": "Como funciona a IA e que riscos implica? Um jogo com 149 conceitos para profissionais de proteção de dados, direito, informática, conformidade e compras."
+    "description": "Como funciona a IA e o que pode correr mal? 149 conceitos num só jogo. Texto em 22 línguas e dobragem em inglês e eslovaco."
   },
   "nl": {
     "k": [
@@ -762,7 +762,7 @@ window.HOTEL.awards = {
     "error": "Het bestand kon niet worden gemaakt.",
     "open": "Certificaat openen",
     "headline": "AI-beveiliging en governance",
-    "description": "Hoe werkt AI en hoe kan iemand er misbruik van maken? Ontdek 149 begrippen in een spel voor professionals op het gebied van privacy, recht, IT, compliance en inkoop."
+    "description": "Hoe werkt AI en wat kan er misgaan? 149 begrippen in één spel. Tekst in 22 talen en stemmen in het Engels en Slowaaks."
   },
   "sv": {
     "k": [
@@ -813,7 +813,7 @@ window.HOTEL.awards = {
     "error": "Det gick inte att skapa filen.",
     "open": "Öppna intyget",
     "headline": "Säkerhet och styrning av AI",
-    "description": "Hur fungerar AI och hur kan den missbrukas? Lär dig 149 begrepp i ett spel för dig som arbetar med dataskydd, juridik, it, regelefterlevnad eller inköp."
+    "description": "Hur fungerar AI och vad kan gå fel? 149 begrepp i ett spel. Text på 22 språk och tal på engelska och slovakiska."
   },
   "da": {
     "k": [
@@ -864,7 +864,7 @@ window.HOTEL.awards = {
     "error": "Filen kunne ikke oprettes.",
     "open": "Åbn kursusbevis",
     "headline": "Sikkerhed og styring af AI",
-    "description": "Hvordan virker AI, og hvordan kan den misbruges? Lær 149 begreber i et spil for dig, der arbejder med databeskyttelse, jura, it, compliance eller indkøb."
+    "description": "Hvordan virker AI, og hvad kan gå galt? 149 begreber i ét spil. Tekst på 22 sprog og tale på engelsk og slovakisk."
   },
   "el": {
     "k": [
@@ -915,7 +915,7 @@ window.HOTEL.awards = {
     "error": "Δεν ήταν δυνατή η δημιουργία του αρχείου.",
     "open": "Άνοιγμα βεβαίωσης",
     "headline": "Ασφάλεια και διακυβέρνηση της ΤΝ",
-    "description": "Πώς λειτουργεί η ΤΝ και τι κινδύνους κρύβει; Ένα παιχνίδι με 149 έννοιες για DPO, νομικούς και στελέχη πληροφορικής, κανονιστικής συμμόρφωσης και προμηθειών."
+    "description": "Πώς λειτουργεί η ΤΝ και τι μπορεί να πάει στραβά; 149 έννοιες σε ένα παιχνίδι. Κείμενο σε 22 γλώσσες και αφήγηση στα αγγλικά και τα σλοβακικά."
   },
   "fi": {
     "k": [
@@ -966,7 +966,7 @@ window.HOTEL.awards = {
     "error": "Tiedostoa ei voitu luoda.",
     "open": "Avaa todistus",
     "headline": "Tekoälyn tietoturva ja hallinta",
-    "description": "Miten tekoäly toimii ja miten sitä voi käyttää väärin? Opi 149 käsitettä pelissä, joka on suunnattu tietosuojan, juridiikan, IT:n, valvonnan ja hankintojen ammattilaisille."
+    "description": "Miten tekoäly toimii ja mikä voi mennä pieleen? 149 käsitettä yhdessä pelissä. Teksti 22 kielellä, ääniraita englanniksi ja slovakiksi."
   },
   "lt": {
     "k": [
@@ -1017,7 +1017,7 @@ window.HOTEL.awards = {
     "error": "Nepavyko sukurti failo.",
     "open": "Atverti pažymėjimą",
     "headline": "DI saugumas ir valdysena",
-    "description": "Kaip veikia DI ir kaip juo galima piktnaudžiauti? Atrask 149 sąvokas žaidime, skirtame duomenų apsaugos, teisės, IT, atitikties ir pirkimų specialistams."
+    "description": "Kaip veikia DI ir kas gali nepavykti? 149 sąvokos viename žaidime. Tekstas 22 kalbomis, įgarsinimas anglų ir slovakų kalbomis."
   },
   "lv": {
     "k": [
@@ -1068,7 +1068,7 @@ window.HOTEL.awards = {
     "error": "Neizdevās izveidot failu.",
     "open": "Atvērt apliecību",
     "headline": "MI drošība un pārvaldība",
-    "description": "Kā darbojas MI un kā to var ļaunprātīgi izmantot? Apgūsti 149 jēdzienus spēlē, kas paredzēta datu aizsardzības, tiesību, IT, atbilstības un iepirkumu speciālistiem."
+    "description": "Kā darbojas MI un kas var noiet greizi? 149 jēdzieni vienā spēlē. Teksts 22 valodās, audio angļu un slovāku valodā."
   },
   "et": {
     "k": [
@@ -1119,6 +1119,6 @@ window.HOTEL.awards = {
     "error": "Faili ei õnnestunud luua.",
     "open": "Ava tunnistus",
     "headline": "Tehisintellekti turvalisus ja juhtimine",
-    "description": "Kuidas tehisintellekt töötab ja kuidas saab seda kuritarvitada? Õpi mängus 149 mõistet, mida vajavad andmekaitse, õiguse, IT, vastavuskontrolli ja hangete spetsialistid."
+    "description": "Kuidas tehisintellekt töötab ja mis võib viltu minna? 149 mõistet ühes mängus. Tekst 22 keeles, heli inglise ja slovaki keeles."
   }
 };
