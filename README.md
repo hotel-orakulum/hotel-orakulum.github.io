@@ -102,6 +102,8 @@ Keby niekto nadiktoval pokyn priamo asistentovi v chate, išlo by o *priame* vlo
 
 Jazyk môžeš zmeniť cez ikonu glóbusu aj uprostred otázky. Pokrok ti zostane. Pri slovenskom vysvetlení vždy nájdeš aj anglický názov pojmu.
 
+Cez reproduktor vedľa výberu jazyka si zapneš slovenský alebo anglický dabing, upravíš rýchlosť reči a stiahneš si nahrávky na počúvanie offline. Ak máš uloženú staršiu anglickú stopu, stiahni si novú cez to isté menu.
+
 Ak si potrebuješ len rýchlo overiť význam slova, v slovníku na hlavnej stránke môžeš hľadať v 22 jazykoch.
 
 | Kam zájsť po šichte | Čo si vyskúšaš |
@@ -139,6 +141,6 @@ Otvor [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Lokálna kópia má vlas
 
 ---
 
-© 2026 Tomáš Mičo · [Kód pod licenciou MIT](LICENSE) · [English narration credits](AUDIO.md)
+© 2026 Tomáš Mičo · [Kód pod licenciou MIT](LICENSE) · [Slovenský a anglický dabing](AUDIO.md)
 
 Písma [Jost](fonts/OFL-Jost.txt) a [Limelight](fonts/OFL-Limelight.txt) sú dostupné pod licenciou SIL Open Font License 1.1.

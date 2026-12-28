@@ -39,6 +39,7 @@
     pack = languages[code];
     plural = new Intl.PluralRules(pack.locale);
     document.documentElement.lang = code;
+    speech.select?.(code);
     FLOORS = HOTEL.floors.map(f => ({ ...f, ...pack.floors[f.n] }));
     terms = {};
     for (const f of FLOORS) {
@@ -92,7 +93,7 @@
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = tr(el.dataset.text);
     const licence = $('[data-text="licence"]');
     const code = {sk:'Kód',cs:'Kód',en:'Code',de:'Code',fr:'Code',pl:'Kod',es:'Código',it:'Codice',pt:'Código',el:'Κώδικας',hu:'Kód',bg:'Код',da:'Kode',et:'Kood',fi:'Koodi',hr:'Kôd',lt:'Kodas',lv:'Kods',nl:'Code',ro:'Cod',sl:'Koda',sv:'Kod'};
-    licence.textContent = 'Hotel Orákulum 1.6 · '+code[language]+' (MIT)';
+    licence.textContent = 'Hotel Orákulum 1.7 · '+code[language]+' (MIT)';
     speech.home();
     $('#languages').innerHTML = languageMenu();
     $('#q').placeholder = tr('search', { n: languageList.length });
