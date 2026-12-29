@@ -58,20 +58,27 @@
   });
 })();
 
-// A short English scene accompanies the same story in the reader's language.
+// The guide supplies its own breakfast recording and duration before the first play.
 (() => {
   const clip = document.querySelector('.recording audio');
   const button = document.querySelector('.listen');
   const label = button.querySelector('span');
   const time = button.querySelector('small');
-  const durationLabel = '0:14';
-  time.textContent = durationLabel;
+  const durationLabel = time.textContent;
   const jump = document.querySelector('.listen-link');
   if (!clip.canPlayType('audio/mpeg')) return;
+  function showTime() {
+    if (!Number.isFinite(clip.duration)) {
+      time.textContent = durationLabel;
+      return;
+    }
+    const seconds = Math.ceil(clip.duration - (clip.paused ? 0 : clip.currentTime));
+    time.textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+  }
   function show(playing) {
     button.classList.toggle('playing', playing);
     label.textContent = playing ? button.dataset.stop : button.dataset.play;
-    if (!playing) time.textContent = durationLabel;
+    showTime();
   }
   function stop() {
     clip.pause();
@@ -88,12 +95,8 @@
   }
   clip.addEventListener('play', () => show(true));
   clip.addEventListener('pause', () => show(false));
-  clip.addEventListener('timeupdate', () => {
-    if (!clip.paused && isFinite(clip.duration)) {
-      const remaining = Math.ceil(clip.duration - clip.currentTime);
-      time.textContent = '0:' + String(remaining).padStart(2, '0');
-    }
-  });
+  clip.addEventListener('durationchange', showTime);
+  clip.addEventListener('timeupdate', showTime);
   button.onclick = () => clip.paused ? start() : stop();
   jump.addEventListener('click', e => {
     if (!e.metaKey && !e.shiftKey && !e.ctrlKey && !e.altKey && clip.paused) start();

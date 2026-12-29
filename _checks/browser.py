@@ -66,8 +66,11 @@ def test(p, base):
     p.add_init_script("window.Audio=class extends Audio{constructor(...a){super(...a);this.addEventListener('playing',()=>window.didPlay=true)}}")
     p.goto(base+'?lang=en')
     tracks = p.evaluate('window.hotelSpeechTracks')
-    assert set(tracks)=={'sk','en'}
+    assert set(tracks)=={'sk','en','es'}
     assert tracks['en']['clips'].keys() <= tracks['sk']['clips'].keys()
+    assert tracks['es']['clips'].keys() == tracks['sk']['clips'].keys() - {
+        'duels.mcp-a2a.aLabel','duels.mcp-a2a.bLabel'
+    }
     for lang,index in tracks.items():
         for num, (digest, size) in enumerate(index['packs']):
             data = Path('speech', digest[:20]+'.bin').read_bytes()
@@ -78,7 +81,7 @@ def test(p, base):
     assert set(p.evaluate('Object.keys(HOTEL.languages)'))==set(LANGS)
     for code in LANGS:
         p.goto(base+'?lang='+code)
-        assert p.evaluate('lang=>hotelSpeechIndex===hotelSpeechTracks[lang]', 'sk' if code=='sk' else 'en'),code
+        assert p.evaluate('lang=>hotelSpeechIndex===hotelSpeechTracks[lang]', code if code in ('sk','es') else 'en'),code
         assert p.locator('html').get_attribute('lang')==code,code
         assert p.locator('.floor').count()==11 and p.locator('#list [data-term]').count()==149,code
         assert p.evaluate("""lang=>{

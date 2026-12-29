@@ -597,6 +597,25 @@ summary::-webkit-details-marker {
   align-items: center;
 }
 
+/* Inside a lesson keep the notice in the dialog's layout and tab order. */
+#view #toast {
+  position: static;
+  flex: none;
+  width: 100%;
+  max-width: none;
+  padding: 3px 12px;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--lemon);
+  font-size: 15px;
+}
+
+/* Leave room to scroll the last links above a pending update. */
+body:has(> #toast:not([hidden])) .foot {
+  padding-bottom: calc(9em + env(safe-area-inset-bottom));
+}
+
 #toast {
   position: fixed;
   left: 16px;

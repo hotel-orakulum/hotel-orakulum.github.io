@@ -2,4 +2,4 @@
 
 Hra učí ľudí z práva, súkromia, IT, bezpečnosti a nákupu rozpoznať, ako funguje AI, ako sa dá zneužiť a ako riadiť jej riziká. Hráč si má vedieť obhájiť rozhodnutie v konkrétnej situácii.
 
-Obsah spája 149 pojmov na 11 poschodiach. Zmeny významu premietni do slovníka, príkladov, duelov a dotknutých jazykov. Rozlišuj 22 jazykov textu a dve zvukové stopy (slovenskú a anglickú). Pri zmene rozsahu uprav spolu s obsahom aj testy a opisy pri zdieľaní.
+Obsah spája 149 pojmov na 11 poschodiach. Zmeny významu premietni do slovníka, príkladov, duelov a dotknutých jazykov. Rozlišuj 22 jazykov textu a tri zvukové stopy (slovenskú, anglickú a španielsku). Pri zmene rozsahu uprav spolu s obsahom aj testy a opisy pri zdieľaní.

@@ -16,7 +16,7 @@ def test(p,base):
   p.select_option('#home [data-language]',code)
   open_panel()
   assert p.evaluate('document.querySelector("dialog").scrollWidth<=document.querySelector("dialog").clientWidth+1'),code
-  default='sk' if code=='sk' else 'en'
+  default=code if code in ('sk','es') else 'en'
   assert p.input_value('dialog .track select')==default
   p.select_option('dialog .track select','en' if default=='sk' else 'sk')
   close()
@@ -28,7 +28,7 @@ def test(p,base):
   p.select_option('dialog .track select',default)
   close()
  print('22 UI languages: defaults, manual switching, stop and dialog width OK',flush=True)
- for lang in ['sk','en']:
+ for lang in ['sk','en','es']:
   p.goto(base+'?lang='+lang)
   open_panel()
   p.check('input[name=listening][value="3"]')

@@ -22,7 +22,7 @@ def run():
   p.on('pageerror',lambda e: errors.append(str(e)))
   p.set_default_timeout(12000)
   p.add_init_script("""window.played=[];window.Audio=class extends Audio{constructor(){super();window.testAudio=this;this.addEventListener('playing',()=>played.push(this.currentSrc))}}""")
-  for lang in ['sk','en']:
+  for lang in ['sk','en','es']:
    p.goto(base+'?lang='+lang+'&sample=tray')
    b.wait_until(p,'!!navigator.serviceWorker.controller')
    index=p.evaluate('hotelSpeechIndex')

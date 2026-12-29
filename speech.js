@@ -1,11 +1,13 @@
 (() => {
   const tracks = window.hotelSpeechTracks;
+  const available = Object.keys(HOTEL.languages).filter(code=>Object.hasOwn(tracks,code));
+  const options = available.map(code=>'<option lang="'+code+'" value="'+code+'">'+HOTEL.languages[code].name+'</option>').join('');
   const packURL = ([hash]) => new URL('speech/'+hash.slice(0,20)+'.bin', document.baseURI).href;
   const valid = new Set(Object.values(tracks).flatMap(t=>t.packs.map(packURL)));
-  let track, packs, clips, urls, size, initialLookup;
+  let track, packs, clips, urls, shared, size, initialLookup;
   const choices = {};
   function select(code) {
-    const next = choices[code] || (code==='sk'?'sk':'en');
+    const next = choices[code] || (available.includes(code)?code:'en');
     if(next===track)return;
     stop();
     loading?.abort();
@@ -16,6 +18,7 @@
     window.hotelSpeechIndex=tracks[track];
     ({packs,clips}=tracks[track]);
     urls=packs.map(packURL);
+    shared=new Set(available.filter(code=>code!==track).flatMap(code=>tracks[code].packs.map(packURL)));
     size=packs.reduce((s,p)=>s+p[1],0);
     stored=new Set();
     cache=null;
@@ -27,11 +30,11 @@
   const key = 'hotel-speech:' + location.pathname.replace(/[^/]*$/, '');
   const player = new Audio();
   let mode = 0, speed = 1, generation = 0, objectURL, current, controller, loading, storageEpoch = 0;
-  let stored = new Set(), cache, failed = false, checking=false, refreshId=0;
+  let stored = new Set(), cache, failed = false, checking=false, removing=false, refreshId=0;
   try {
     const saved = JSON.parse(localStorage.getItem(key));
     for(const lang of Object.keys(HOTEL.languages)){
-      if(['sk','en'].includes(saved?.choices?.[lang]))choices[lang]=saved.choices[lang];
+      if(available.includes(saved?.choices?.[lang]))choices[lang]=saved.choices[lang];
     }
     if ([0,1,2,3].includes(saved?.mode)) mode=saved.mode;
     if (speeds.includes(saved?.speed)) speed=saved.speed;
@@ -41,8 +44,9 @@
   const button = (ids, label='', kind='') => {
     const list=ids.split(' ').filter(id=>clips[id]);
     if (!list.length) return '';
-    const name=labels()[10]+(label?' · '+label:'');
-    return '<button type="button" class="voice '+kind+'" data-speak="'+list.join(' ')+'" aria-label="'+name.replaceAll('"','&quot;')+'" title="'+labels()[10]+'">'+icon+(kind==='sample'?labels()[9]+' · '+track.toUpperCase():'')+'</button>';
+    const sample=kind==='sample'?label+' · '+track.toUpperCase():'';
+    const name=sample || labels()[10]+(label?' · '+label:'');
+    return '<button type="button" class="voice '+kind+'" data-speak="'+list.join(' ')+'" aria-label="'+name.replaceAll('"','&quot;')+'" title="'+labels()[10]+'">'+icon+sample+'</button>';
   };
   const error = document.createElement('div');
   error.className='sound-error'; error.role='status'; document.body.append(error);
@@ -69,16 +73,16 @@
   const el=s=>dialog.querySelector(s);
   function paint(){
     if(!dialog.open)return;
-    el('.track select').disabled=!!loading;
+    el('.track select').disabled=!!loading||removing;
     const t=labels();
     const bytes=[...stored].reduce((s,i)=>s+packs[i][1],0);
     const fmt=n=>(n/1e6).toLocaleString(document.documentElement.lang,{maximumFractionDigits:1});
     el('progress').value=bytes/size;
     el('output').textContent=fmt(bytes)+' / '+fmt(size)+' MB'+(failed?' · '+t[11]:'');
     el('.download').textContent=loading?t[8]:t[6];
-    el('.download').disabled=checking||!cache||bytes===size;
-    el('.remove').textContent=t[7];
-    el('.remove').disabled=checking||!cache||!bytes||!!loading;
+    el('.download').disabled=checking||removing||!cache||bytes===size;
+    el('.remove').textContent=t[7]+' · '+track.toUpperCase();
+    el('.remove').disabled=checking||removing||!cache||!!loading||![...stored].some(i=>!shared.has(urls[i]));
   }
   async function validPack(bytes,pack){
     if(bytes.byteLength!==pack[1])return false;
@@ -96,10 +100,15 @@
       if(epoch!==storageEpoch||run!==refreshId)return;
       const found=new Set(files.flatMap((u,i)=>keys.has(u)?[i]:[]));
       if(verify){
+        // Keep the inventory for playback, but only scan file contents while
+        // the picker is open. Reopening it starts a fresh verification.
+        const active=()=>dialog.open && epoch===storageEpoch && run===refreshId;
         for(const i of found){
-          if(epoch!==storageEpoch||run!==refreshId)return;
+          if(!active())break;
           const hit=await c.match(files[i]);
+          if(!active())break;
           if(!hit || !await validPack(await hit.arrayBuffer(),expected[i])){
+            if(!active())break;
             found.delete(i);
             if(hit)await c.delete(files[i]);
           }
@@ -225,10 +234,10 @@
   }
   function openPanel(){
     stop();const t=labels();
-    const close=HOTEL.languages[document.documentElement.lang].ui.close;
-    dialog.innerHTML='<header><h2 id="sound-heading">'+t[0]+'</h2><button aria-label="'+close+'" class="dismiss">×</button></header>'+
+    const ui=HOTEL.languages[document.documentElement.lang].ui;
+    dialog.innerHTML='<header><h2 id="sound-heading">'+t[0]+'</h2><button aria-label="'+ui.close+'" class="dismiss">×</button></header>'+
       '<small>'+t[12]+' · ElevenLabs</small>'+
-      '<label class="speed track">'+t[0]+'<select><option lang="sk" value="sk">Slovenčina</option><option lang="en" value="en">English</option></select></label>'+
+      '<label class="speed track">'+ui.language+'<select>'+options+'</select></label>'+
       '<div class="modes-audio">'+t.slice(1,5).map((s,i)=>'<label><input name="listening" type="radio" value="'+i+'" '+(i===mode?'checked':'')+'>'+s+'</label>').join('')+'</div>'+
       '<p class="hint">'+t[13]+'</p><label class="speed">'+t[5]+'<select>'+speeds.map(s=>'<option value="'+s+'" '+(s===speed?'selected':'')+'>'+s.toLocaleString(document.documentElement.lang)+'×</option>').join('')+'</select></label>'+
       '<progress max="1" value="0"></progress><output></output><button class="download"></button><button class="remove"></button>';
@@ -251,17 +260,20 @@
     el('.remove').onclick=async()=>{
       stop();
       const epoch=++storageEpoch, c=cache;
-      const keep=new Set(tracks[track==='sk'?'en':'sk'].packs.map(packURL));
-      cache=null;paint();
+      // Only remove this track's own packs. Other tracks and tabs can still use
+      // shared packs or a different release's files in the same cache.
+      const remove=new Set(urls.filter(u=>!shared.has(u)));
+      removing=true;paint();
       try{
         for(const req of await c.keys()){
-          if(epoch!==storageEpoch)return;
-          if(!keep.has(req.url))await c.delete(req);
+          if(remove.has(req.url))await c.delete(req);
         }
-        failed=false;
-      }catch{failed=true}
-      finally{if(epoch===storageEpoch)await refresh()}
-
+        if(epoch===storageEpoch)failed=false;
+      }catch{if(epoch===storageEpoch)failed=true}
+      finally{
+        await refresh();
+        removing=false;paint();
+      }
     };
     dialog.showModal();paint();refresh(!loading);
   }
@@ -303,15 +315,18 @@
   dialog.addEventListener('keydown',e=>e.stopPropagation());
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   document.addEventListener('toggle',e=>{if(e.target.matches('details:not([open])')&&current&&e.target.contains(current))stop()},true);
-  window.addEventListener('pagehide',stop);
+  window.addEventListener('pagehide',()=>{
+    stop();
+    if(checking){++refreshId;checking=false}
+  });
+  window.addEventListener('pageshow',e=>{
+    if(e.persisted && dialog.open && !loading && !removing)refresh(true);
+  });
   document.documentElement.dataset.sound=mode;
   function updateDemo(){
     const demo=document.getElementById('sound-demo');
     if(new URLSearchParams(location.search).get('sample')==='tray'){
-      demo.innerHTML=button('terms.train.s','Elemír','sample');
-      const sample=demo.querySelector('button');
-      sample.lastChild.textContent=(document.documentElement.lang==='sk'?'Vypočuť príbeh s podnosom':'Play tray story')+' · '+track.toUpperCase();
-      sample.setAttribute('aria-label',sample.textContent);
+      demo.innerHTML=button('terms.train.s',labels()[14],'sample');
       return;
     }
     demo.innerHTML=button('ui.intro ui.badge ui.greeting',labels()[9],'sample')+'<small style="display:block;margin-top:5px">'+labels()[12]+'</small>';
