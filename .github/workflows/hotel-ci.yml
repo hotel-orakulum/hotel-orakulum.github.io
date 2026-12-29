@@ -1,0 +1,61 @@
+name: Hotel CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Hotel release QA
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before || '' }}
+      PYTHONDONTWRITEBYTECODE: '1'
+    defaults:
+      run:
+        working-directory: candidate
+        shell: bash
+    steps:
+      - name: Check out the proposed merge or release
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: candidate
+          persist-credentials: false
+      - name: Check out the exact previous revision
+        if: env.BASE_SHA != '' && env.BASE_SHA != '0000000000000000000000000000000000000000'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.BASE_SHA }}
+          path: previous
+          persist-credentials: false
+      - name: Install browser test dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/qa"
+          source "$RUNNER_TEMP/qa/bin/activate"
+          python -m pip install --only-binary=:all: playwright==1.62.0
+          python -m playwright install --with-deps chromium webkit
+          echo "$RUNNER_TEMP/qa/bin" >> "$GITHUB_PATH"
+      - name: Check production domain, languages and offline play
+        run: |
+          test "$(cat CNAME)" = hotel-orakulum.eu
+          python _checks/browser.py
+      - name: Verify the audio packs, direct MP3s and fallback playback
+        run: |
+          python _checks/audio.py
+          python _checks/playback.py
+          python _checks/modes.py
+          python _checks/touch.py
+      - name: Update an existing player and reopen offline
+        run: |
+          if [[ -d ../previous ]]; then
+            python _checks/upgrade.py ../previous
+          else
+            python _checks/upgrade.py
+          fi
