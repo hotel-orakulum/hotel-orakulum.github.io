@@ -17,6 +17,10 @@ class Handler(b.Handler):
 
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')
+        if self.path.startswith('/about/') and self.path.endswith('.mp3'):
+            # Pages varies by encoding. A media request can differ from cache.addAll.
+            self.send_header('Vary', 'Accept-Encoding')
+            self.send_header('Accept-Ranges', 'bytes')
         super().end_headers()
 
     def send_head(self):
@@ -89,6 +93,14 @@ def verify(page, context, server, before, after):
         versions = page.evaluate('caches.keys()')
         assert new in versions and old not in versions, versions
         assert page.locator('#list [data-term]').count() == 149
+    for lang in ('es', 'sk', 'en'):
+        response = page.goto(url + 'about/' + lang + '/')
+        assert response.from_service_worker
+        page.click('.listen')
+        b.wait_until(page, "document.querySelector('.recording audio').currentTime > 0.1")
+        page.click('.listen')
+        assert page.evaluate(key) == saved
+    print('All three guide samples played offline with Pages response headers.')
     assert not errors, errors[:5]
     print('Saved answer and language retained after update and offline reload.')
 
