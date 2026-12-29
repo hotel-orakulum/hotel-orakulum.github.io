@@ -40,7 +40,8 @@ jobs:
           path: previous
           persist-credentials: false
       - name: Install the matching Python client
-        run: python3 -m pip install --only-binary=:all: --disable-pip-version-check playwright==1.62.0
+        run: |
+          python3 -m pip install --only-binary=:all: --disable-pip-version-check playwright==1.62.0
       - name: Check production domain, languages and offline play
         run: |
           test "$(cat CNAME)" = hotel-orakulum.eu
