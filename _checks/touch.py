@@ -13,7 +13,7 @@ def test(engine,device):
   errors=[]
   p.on('pageerror',lambda e: errors.append(str(e)))
   p.add_init_script("""window.played=[];window.Audio=class extends Audio{constructor(){super();this.addEventListener('playing',()=>played.push(this.currentSrc))}}""")
-  for lang in ['sk','en']:
+  for lang in ['sk','en','es']:
    p.goto(base+'?lang='+lang+'&sample=tray')
    p.tap('#sound-demo button')
    b.wait_until(p,'played.length>0')

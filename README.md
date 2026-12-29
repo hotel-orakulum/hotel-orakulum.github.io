@@ -44,6 +44,8 @@ Across eleven floors, you’ll learn 149 AI security terms. Each one comes with 
 
 Use the globe to switch languages, even halfway through a question. Your progress stays with you. Each translation keeps the English term next to the local name. You can search the glossary in 22 languages.
 
+Use the speaker next to the globe to listen in English, Spanish or Slovak. You can change the playback speed and download a recording for offline use.
+
 In **Lookalikes**, choose between two terms that are easy to confuse. In **Staff meeting**, decide whether a colleague’s claim holds up. In **Explain it**, write your own explanation and compare it with a sample answer.
 
 Once your browser has saved the game, you can play offline in all 22 languages. Before you change devices or clear your browser data, select **Back up progress**. Use **Restore backup** to open the saved JSON file in another browser.
@@ -64,6 +66,8 @@ Co se Elemír naučil a jak se takové úpravě modelu říká? To zjistíš už
 <summary><strong>Jazyky, procvičování a uložený postup</strong></summary>
 
 Přes ikonu glóbu můžeš změnit jazyk i uprostřed otázky. Ve slovníku najdeš všech 149 pojmů a můžeš v něm hledat ve 22 jazycích.
+
+Klepnutím na reproduktor vedle glóbu si vybereš slovenský, anglický nebo španělský dabing. Můžeš si nastavit rychlost přehrávání a stáhnout si nahrávky pro poslech bez internetu.
 
 Ve **Dvojčatech** si vyzkoušíš, jak rozlišit dva podobné pojmy. Na **Poradě** posoudíš, jestli má kolega pravdu. V **Obhajobě** zkusíš pojem vysvětlit vlastními slovy.
 
@@ -102,7 +106,7 @@ Keby niekto nadiktoval pokyn priamo asistentovi v chate, išlo by o *priame* vlo
 
 Jazyk môžeš zmeniť cez ikonu glóbusu aj uprostred otázky. Pokrok ti zostane. Pri slovenskom vysvetlení vždy nájdeš aj anglický názov pojmu.
 
-Cez reproduktor vedľa výberu jazyka si zapneš slovenský alebo anglický dabing, upravíš rýchlosť reči a stiahneš si nahrávky na počúvanie offline. Ak máš uloženú staršiu anglickú stopu, stiahni si novú cez to isté menu.
+Cez reproduktor vedľa výberu jazyka si zapneš slovenský, anglický alebo španielsky dabing, upravíš rýchlosť reči a stiahneš si nahrávky na počúvanie offline. Ak máš uloženú staršiu anglickú stopu, stiahni si novú cez to isté menu.
 
 Ak si potrebuješ len rýchlo overiť význam slova, v slovníku na hlavnej stránke môžeš hľadať v 22 jazykoch.
 
@@ -141,6 +145,6 @@ Otvor [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Lokálna kópia má vlas
 
 ---
 
-© 2026 Tomáš Mičo · [Kód pod licenciou MIT](LICENSE) · [Slovenský a anglický dabing](AUDIO.md)
+© 2026 Tomáš Mičo · [Kód pod licenciou MIT](LICENSE) · [Slovenský, anglický a španielsky dabing](AUDIO.md)
 
 Písma [Jost](fonts/OFL-Jost.txt) a [Limelight](fonts/OFL-Limelight.txt) sú dostupné pod licenciou SIL Open Font License 1.1.

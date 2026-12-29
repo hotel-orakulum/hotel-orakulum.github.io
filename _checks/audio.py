@@ -43,5 +43,6 @@ def inspect(lang):
   with cf.ThreadPoolExecutor(5) as pool:
    print(lang,'decoded seconds',round(sum(pool.map(check,samples.items())),2),flush=True)
 if __name__=='__main__':
- assert set(tracks)=={'sk','en'}
- for lang in ['sk','en']:inspect(lang)
+ assert set(tracks)=={'sk','en','es'}
+ for lang in ['sk','en','es']:inspect(lang)
+ assert (root/'about/breakfast-es.mp3').read_bytes()==(root/'speech/direct/es/terms.ft.s.mp3').read_bytes()

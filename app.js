@@ -93,7 +93,7 @@
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = tr(el.dataset.text);
     const licence = $('[data-text="licence"]');
     const code = {sk:'Kód',cs:'Kód',en:'Code',de:'Code',fr:'Code',pl:'Kod',es:'Código',it:'Codice',pt:'Código',el:'Κώδικας',hu:'Kód',bg:'Код',da:'Kode',et:'Kood',fi:'Koodi',hr:'Kôd',lt:'Kodas',lv:'Kods',nl:'Code',ro:'Cod',sl:'Koda',sv:'Kod'};
-    licence.textContent = 'Hotel Orákulum 1.7.4 · '+code[language]+' (MIT)';
+    licence.textContent = 'Hotel Orákulum 1.7.5 · '+code[language]+' (MIT)';
     speech.home();
     $('#languages').innerHTML = languageMenu();
     $('#q').placeholder = tr('search', { n: languageList.length });
@@ -337,15 +337,18 @@
     fresh && tr('newTerms', { n: Math.min(due > 14 ? 3 : stats.tempo, fresh) })
   ].filter(Boolean).join(', ');
 
+  // The dialog owns the update control while it is open. An inert overlay
+  // outside the dialog would pass taps through to the answer underneath.
+  const updateNotice = $('#toast');
   function home() {
     speech.stop();
+    view.after(updateNotice);
     view.hidden = true;
     view.innerHTML = '';
     document.body.style.overflow = '';
     round = null;
     screenState = null;
     $('#home').inert = false;
-    $('#toast').inert = false;
     renderHome();
   }
 
@@ -442,6 +445,21 @@
 
   let round = null, screenState = null;
 
+  function drawActivity() {
+    if (round) step();
+    else {
+      switch (screenState?.k) {
+        case 'floor': floor(screenState.n); break;
+        case 'end': showResult(); break;
+        case 'awards': awards.render(); break;
+        case 'duels': duels(); break;
+        case 'duel': duelStep(); break;
+        case 'meet': meetStep(); break;
+        case 'def': showDefence(); break;
+      }
+    }
+  }
+
   function changeLanguage(code) {
     if (!supported(code) || language === code) return;
     speech.stop();
@@ -460,20 +478,7 @@
     localizePage();
     renderHome();
     if (confirm) confirmReset();
-    if (modal) {
-      if (round) step();
-      else {
-        switch (screenState?.k) {
-          case 'floor': floor(screenState.n); break;
-          case 'end': showResult(); break;
-          case 'awards': awards.render(); break;
-          case 'duels': duels(); break;
-          case 'duel': duelStep(); break;
-          case 'meet': meetStep(); break;
-          case 'def': showDefence(); break;
-        }
-      }
-    }
+    if (modal) drawActivity();
     for (const [parent, selector] of open) {
       const row = parent.querySelector(selector);
       if (row) row.open = true;
@@ -543,7 +548,7 @@
 
   function show(head, body, act) {
     speech.stop();
-    if (view.hidden) {
+    if (view.hidden && !restoringUpdate) {
       const d = document.activeElement?.dataset;
       returnTo = d?.floor ? `[data-floor="${d.floor}"]` : d?.go ? `[data-go="${d.go}"]` :
         d?.awards ? `[data-awards="${d.awards}"]` : '#go';
@@ -552,11 +557,11 @@
       } catch {}
     }
     $('#home').inert = true;
-    $('#toast').inert = true;
     view.hidden = false;
     document.body.style.overflow = 'hidden';
     const notice = storageNotice.hidden ? '' : `<p class="save-warning" role="alert">${escapeHtml(storageNotice.textContent)}</p>`;
     view.innerHTML = `<div class="bar">${closeButton()}${head}${languageMenu()}</div><div class="body">${notice}${body}</div><div class="act">${act ? `<div>${act}</div>` : ''}</div>`;
+    view.querySelector('.bar').after(updateNotice);
     narrate();
     const title = view.querySelector('.ti,.bar span');
     if (title) {
@@ -1237,6 +1242,83 @@
     installButton.hidden = true;
     $('#ios').hidden = true;
   });
+  // Only for a player-requested update. One history entry in this tab
+  // carries the active controls across reload, never a copy of the save.
+  // Read once, then discard it even if the new catalogue is incompatible.
+  let restoringUpdate = false;
+  function refreshGame() {
+    const open = parent => [...parent.querySelectorAll('details[open]')]
+      .map(row => row.dataset.term || row.dataset.group).filter(Boolean);
+    const resume = {
+      schema: 1, time: Date.now(), reset: stats.reset, language,
+      round, screen: round ? null : screenState,
+      y: scrollY, scroll: view.querySelector('.body')?.scrollTop || 0,
+      search: $('#q').value, main: open($('#home')), details: open(view)
+    };
+    try {
+      history.replaceState({v: view.hidden ? 0 : 1, resume}, '');
+    } catch {
+      // Do not discard an unsaved answer if this browser refuses the hand-off.
+      warnStorage('saveError');
+      $('#update').disabled = false;
+      if (!view.hidden) drawActivity();
+      return;
+    }
+    location.reload();
+  }
+  function resumeActivity(r) {
+    if (!r || r.schema !== 1 || r.reset !== stats.reset || !supported(r.language) ||
+        !Number.isFinite(r.time) || Math.abs(Date.now() - r.time) > 120000) return false;
+    const known = id => typeof id === 'string' && Object.hasOwn(terms, id);
+    const inRange = (x, length) => Number.isInteger(x) && x >= 0 && x < length;
+    const v = r.screen, group = r.round;
+    if (group) {
+      if (!Array.isArray(group.q) || !inRange(group.i, group.q.length) ||
+          !group.q.every(s => known(s.id) && ['m','s','c','r','x'].includes(s.k) &&
+            (!s.o || s.o.every(known)) && (s.a == null || known(s.a))) ||
+          !group.bad.every(known) || !group.deferred.every(known)) return false;
+    } else if (v) {
+      if (v.k === 'duel' || v.k === 'meet') {
+        const duel = v.k === 'duel';
+        if (duel && !inRange(v.i, DUELS.length)) return false;
+        if (v.q.length !== (duel ? 4 : 10) || !inRange(v.n, v.q.length + 1) ||
+            !v.q.every(n => inRange(n, duel ? 4 : MEETING.length)) ||
+            !inRange(v.ok, v.q.length + 1) || (v.n === v.q.length && !v.finished)) return false;
+      } else if (v.k === 'floor') {
+        if (!inRange(v.n - 1, FLOORS.length)) return false;
+      } else if (v.k === 'end') {
+        if (!inRange(v.floor - 1, FLOORS.length) || !v.bad.every(known) ||
+            ![v.gain, v.on, v.left].every(Number.isInteger)) return false;
+      } else if (v.k === 'def') {
+        if (!known(v.id) || typeof v.text !== 'string') return false;
+      } else if (v.k === 'awards') {
+        if (!awards || !inRange(v.stage, 6) || !inRange(v.previous, 5) ||
+            typeof v.name !== 'string' || !(v.date instanceof Date)) return false;
+      } else if (v.k !== 'duels') return false;
+    }
+    const reopen = (parent, ids) => {
+      for (const row of parent.querySelectorAll('details')) {
+        if (ids.includes(row.dataset.term || row.dataset.group)) row.open = true;
+      }
+    };
+    if (r.language !== language) changeLanguage(r.language);
+    $('#q').value = r.search;
+    showDictionary();
+    reopen($('#home'), r.main);
+    scrollTo(0, r.y);
+    if (!v && !group) return true;
+    round = group;
+    screenState = group ? null : v;
+    restoringUpdate = translating = true;
+    try {
+      drawActivity();
+      reopen(view, r.details);
+      view.querySelector('.body').scrollTop = r.scroll;
+    } finally {
+      restoringUpdate = translating = false;
+    }
+    return true;
+  }
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     let wait = null, mine = false;
     const ready = w => {
@@ -1261,17 +1343,27 @@
       setMessage($('#backup'), 'offlineError');
     });
     $('#update').addEventListener('click', () => {
+      if (!wait || mine) return;
+      if (storageNotice.dataset.message === 'saveError' && !saveProgress()) {
+        if (!view.hidden) drawActivity();
+        return;
+      }
+      // Another tab may already have activated the same release.
+      if (wait.state === 'activated' || wait.state === 'redundant') return refreshGame();
       mine = true;
-      wait?.postMessage('skip');
+      $('#update').disabled = true;
+      wait.postMessage('skip');
     });
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (mine) {
-        location.reload();
+        mine = false;
+        refreshGame();
       }
     });
   }
-  if (history.state?.v) {
-    history.replaceState(null, '');
+  let pendingUpdate = history.state?.resume;
+  if (history.state?.v || pendingUpdate) {
+    history.replaceState(pendingUpdate && history.state.v ? {v: 1} : null, '');
   }
   addEventListener('storage', event => {
     if (event.key !== storageKey && event.key !== null) return;
@@ -1282,6 +1374,18 @@
     } catch { warnStorage('loadError'); }
   });
   home();
-  const requestedAwards = new URLSearchParams(location.search).get('awards');
-  if (['keys', 'game'].includes(requestedAwards)) openAwards(requestedAwards);
+  function restoreOrStart(pending) {
+    if (pending) {
+      try {
+        if (resumeActivity(pending)) return;
+      } catch {
+        home();
+      }
+      history.replaceState(null, '');
+    }
+    const requestedAwards = new URLSearchParams(location.search).get('awards');
+    if (['keys', 'game'].includes(requestedAwards)) openAwards(requestedAwards);
+  }
+  restoreOrStart(pendingUpdate);
+  pendingUpdate = null;
 }

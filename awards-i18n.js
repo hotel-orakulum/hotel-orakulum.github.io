@@ -48,7 +48,7 @@ window.HOTEL.awards = {
     "error": "Súbor sa nepodarilo vytvoriť.",
     "open": "Otvoriť certifikát",
     "headline": "Bezpečnosť AI a riadenie rizík",
-    "description": "Ako funguje AI a ako sa dá zneužiť? 149 pojmov v jednej hre. Text v 22 jazykoch, dabing v slovenčine a angličtine."
+    "description": "Ako funguje AI a ako sa dá zneužiť? 149 pojmov v jednej hre. Text v 22 jazykoch, dabing v slovenčine, angličtine a španielčine."
   },
   "en": {
     "k": [
@@ -99,7 +99,7 @@ window.HOTEL.awards = {
     "error": "Couldn’t create the file.",
     "open": "Open certificate",
     "headline": "AI security and governance",
-    "description": "How does AI work and how can it be misused? One game, 149 concepts. Read in 22 languages and listen in English or Slovak."
+    "description": "How does AI work and how can it be misused? One game, 149 concepts. Read in 22 languages and listen in English, Spanish or Slovak."
   },
   "bg": {
     "k": [
@@ -150,7 +150,7 @@ window.HOTEL.awards = {
     "error": "Файлът не беше създаден.",
     "open": "Отвори удостоверението",
     "headline": "Сигурност и управление на ИИ",
-    "description": "Как работи ИИ и какво може да се обърка? 149 понятия в една игра. Текст на 22 езика и дублаж на английски и словашки."
+    "description": "Как работи ИИ и какво може да се обърка? 149 понятия в една игра. Текст на 22 езика и дублаж на английски, испански и словашки."
   },
   "cs": {
     "k": [
@@ -201,7 +201,7 @@ window.HOTEL.awards = {
     "error": "Soubor se nepodařilo vytvořit.",
     "open": "Otevřít certifikát",
     "headline": "Bezpečnost a řízení AI",
-    "description": "Jak AI funguje a co se může pokazit? 149 pojmů v jedné hře. Text ve 22 jazycích, dabing ve slovenštině a angličtině."
+    "description": "Jak AI funguje a co se může pokazit? 149 pojmů v jedné hře. Text ve 22 jazycích, dabing ve slovenštině, angličtině a španělštině."
   },
   "hr": {
     "k": [
@@ -252,7 +252,7 @@ window.HOTEL.awards = {
     "error": "Nije moguće izraditi datoteku.",
     "open": "Otvori potvrdu",
     "headline": "Sigurnost AI-ja i upravljanje njime",
-    "description": "Kako radi AI i što može poći po zlu? 149 pojmova u jednoj igri. Tekst na 22 jezika, glasovi na engleskom i slovačkom."
+    "description": "Kako radi AI i što može poći po zlu? 149 pojmova u jednoj igri. Tekst na 22 jezika, glasovi na engleskom, španjolskom i slovačkom."
   },
   "hu": {
     "k": [
@@ -303,7 +303,7 @@ window.HOTEL.awards = {
     "error": "Nem sikerült létrehozni a fájlt.",
     "open": "Tanúsítvány megnyitása",
     "headline": "Az MI biztonsága és irányítása",
-    "description": "Hogyan működik az MI, és mi romolhat el? 149 fogalom egy játékban. Szöveg 22 nyelven, szinkron angolul és szlovákul."
+    "description": "Hogyan működik az MI, és mi romolhat el? 149 fogalom egy játékban. Szöveg 22 nyelven, szinkron angolul, spanyolul és szlovákul."
   },
   "pl": {
     "k": [
@@ -354,7 +354,7 @@ window.HOTEL.awards = {
     "error": "Nie udało się utworzyć pliku.",
     "open": "Otwórz zaświadczenie",
     "headline": "Bezpieczeństwo AI i zarządzanie ryzykiem",
-    "description": "Jak działa AI i co może pójść nie tak? 149 pojęć w jednej grze. Tekst w 22 językach, dubbing po angielsku i słowacku."
+    "description": "Jak działa AI i co może pójść nie tak? 149 pojęć w jednej grze. Tekst w 22 językach, dubbing po angielsku, hiszpańsku i słowacku."
   },
   "ro": {
     "k": [
@@ -405,7 +405,7 @@ window.HOTEL.awards = {
     "error": "Fișierul nu a putut fi creat.",
     "open": "Deschide certificatul",
     "headline": "Securitatea și guvernanța IA",
-    "description": "Cum funcționează IA și ce poate merge prost? 149 de concepte într-un singur joc. Text în 22 de limbi și dublaj în engleză și slovacă."
+    "description": "Cum funcționează IA și ce poate merge prost? 149 de concepte într-un singur joc. Text în 22 de limbi și dublaj în engleză, spaniolă și slovacă."
   },
   "sl": {
     "k": [
@@ -456,7 +456,7 @@ window.HOTEL.awards = {
     "error": "Datoteke ni bilo mogoče ustvariti.",
     "open": "Odpri potrdilo",
     "headline": "Varnost in upravljanje umetne inteligence",
-    "description": "Kako deluje UI in kaj gre lahko narobe? 149 pojmov v eni igri. Besedilo v 22 jezikih, glasovi v angleščini in slovaščini."
+    "description": "Kako deluje UI in kaj gre lahko narobe? 149 pojmov v eni igri. Besedilo v 22 jezikih, glasovi v angleščini, španščini in slovaščini."
   },
   "de": {
     "k": [
@@ -507,7 +507,7 @@ window.HOTEL.awards = {
     "error": "Die Datei konnte nicht erstellt werden.",
     "open": "Zertifikat öffnen",
     "headline": "KI-Sicherheit und Governance",
-    "description": "Wie funktioniert KI und wo liegen die Risiken? 149 Begriffe in einem Spiel. Texte in 22 Sprachen, Ton auf Englisch und Slowakisch."
+    "description": "Wie funktioniert KI und wo liegen die Risiken? 149 Begriffe in einem Spiel. Texte in 22 Sprachen, Ton auf Englisch, Spanisch und Slowakisch."
   },
   "fr": {
     "k": [
@@ -558,7 +558,7 @@ window.HOTEL.awards = {
     "error": "Impossible de créer le fichier.",
     "open": "Ouvrir l’attestation",
     "headline": "Sécurité et gouvernance de l’IA",
-    "description": "Comment fonctionne l’IA et où sont les risques ? 149 notions dans un seul jeu. Texte en 22 langues et doublage en anglais et en slovaque."
+    "description": "Comment fonctionne l’IA et où sont les risques ? 149 notions dans un seul jeu. Texte en 22 langues et doublage en anglais, en espagnol et en slovaque."
   },
   "es": {
     "k": [
@@ -574,7 +574,7 @@ window.HOTEL.awards = {
       "Riesgos en los datos, los modelos y la cadena de suministro",
       "Agentes de IA y amenazas potenciadas por la IA",
       "Seguridad y gobernanza de la IA",
-      "Alfabetización en IA, seguridad y gobernanza"
+      "Alfabetización en materia de IA, seguridad y gobernanza"
     ],
     "cert": "Certificado de finalización",
     "game": "Compartir el juego",
@@ -598,8 +598,8 @@ window.HOTEL.awards = {
     "heading": "Llaves y certificados",
     "unlocked": "Llaves conseguidas",
     "newKey": "Has conseguido una llave nueva",
-    "locked": "Aún bloqueado",
-    "rule": "Para conseguir la llave, enciende al menos una vez la luz de cada ventana de esta etapa. La llave seguirá siendo tuya aunque luego te equivoques.",
+    "locked": "Pendiente",
+    "rule": "Para conseguir esta llave, tienes que iluminar al menos una vez cada ventana de la etapa. La llave seguirá siendo tuya aunque luego te equivoques.",
     "fullRule": "Cuando reúnas las cinco llaves, también recibirás un certificado del curso completo.",
     "preview": "Vista previa",
     "privacy": "Tu nombre solo aparecerá en la imagen del certificado.",
@@ -609,7 +609,7 @@ window.HOTEL.awards = {
     "error": "No se ha podido crear el archivo.",
     "open": "Abrir certificado",
     "headline": "Seguridad y gobernanza de la IA",
-    "description": "¿Cómo funciona la IA y qué puede salir mal? 149 conceptos en un solo juego. Texto en 22 idiomas y doblaje en inglés y eslovaco."
+    "description": "¿Cómo funciona la IA y qué puede salir mal? 149 conceptos en un solo juego. Texto en 22 idiomas y doblaje en español, inglés y eslovaco."
   },
   "it": {
     "k": [
@@ -660,7 +660,7 @@ window.HOTEL.awards = {
     "error": "Impossibile creare il file.",
     "open": "Apri attestato",
     "headline": "Sicurezza e governance dell’IA",
-    "description": "Come funziona l’IA e cosa può andare storto? 149 concetti in un solo gioco. Testi in 22 lingue e doppiaggio in inglese e slovacco."
+    "description": "Come funziona l’IA e cosa può andare storto? 149 concetti in un solo gioco. Testi in 22 lingue e doppiaggio in inglese, spagnolo e slovacco."
   },
   "pt": {
     "k": [
@@ -711,7 +711,7 @@ window.HOTEL.awards = {
     "error": "Não foi possível criar o ficheiro.",
     "open": "Abrir certificado",
     "headline": "Segurança e governação da IA",
-    "description": "Como funciona a IA e o que pode correr mal? 149 conceitos num só jogo. Texto em 22 línguas e dobragem em inglês e eslovaco."
+    "description": "Como funciona a IA e o que pode correr mal? 149 conceitos num só jogo. Texto em 22 línguas e dobragem em inglês, espanhol e eslovaco."
   },
   "nl": {
     "k": [
@@ -762,7 +762,7 @@ window.HOTEL.awards = {
     "error": "Het bestand kon niet worden gemaakt.",
     "open": "Certificaat openen",
     "headline": "AI-beveiliging en governance",
-    "description": "Hoe werkt AI en wat kan er misgaan? 149 begrippen in één spel. Tekst in 22 talen en stemmen in het Engels en Slowaaks."
+    "description": "Hoe werkt AI en wat kan er misgaan? 149 begrippen in één spel. Tekst in 22 talen en stemmen in het Engels, Spaans en Slowaaks."
   },
   "sv": {
     "k": [
@@ -813,7 +813,7 @@ window.HOTEL.awards = {
     "error": "Det gick inte att skapa filen.",
     "open": "Öppna intyget",
     "headline": "Säkerhet och styrning av AI",
-    "description": "Hur fungerar AI och vad kan gå fel? 149 begrepp i ett spel. Text på 22 språk och tal på engelska och slovakiska."
+    "description": "Hur fungerar AI och vad kan gå fel? 149 begrepp i ett spel. Text på 22 språk och tal på engelska, spanska och slovakiska."
   },
   "da": {
     "k": [
@@ -864,7 +864,7 @@ window.HOTEL.awards = {
     "error": "Filen kunne ikke oprettes.",
     "open": "Åbn kursusbevis",
     "headline": "Sikkerhed og styring af AI",
-    "description": "Hvordan virker AI, og hvad kan gå galt? 149 begreber i ét spil. Tekst på 22 sprog og tale på engelsk og slovakisk."
+    "description": "Hvordan virker AI, og hvad kan gå galt? 149 begreber i ét spil. Tekst på 22 sprog og tale på engelsk, spansk og slovakisk."
   },
   "el": {
     "k": [
@@ -915,7 +915,7 @@ window.HOTEL.awards = {
     "error": "Δεν ήταν δυνατή η δημιουργία του αρχείου.",
     "open": "Άνοιγμα βεβαίωσης",
     "headline": "Ασφάλεια και διακυβέρνηση της ΤΝ",
-    "description": "Πώς λειτουργεί η ΤΝ και τι μπορεί να πάει στραβά; 149 έννοιες σε ένα παιχνίδι. Κείμενο σε 22 γλώσσες και αφήγηση στα αγγλικά και τα σλοβακικά."
+    "description": "Πώς λειτουργεί η ΤΝ και τι μπορεί να πάει στραβά; 149 έννοιες σε ένα παιχνίδι. Κείμενο σε 22 γλώσσες και αφήγηση στα αγγλικά, τα ισπανικά και τα σλοβακικά."
   },
   "fi": {
     "k": [
@@ -966,7 +966,7 @@ window.HOTEL.awards = {
     "error": "Tiedostoa ei voitu luoda.",
     "open": "Avaa todistus",
     "headline": "Tekoälyn tietoturva ja hallinta",
-    "description": "Miten tekoäly toimii ja mikä voi mennä pieleen? 149 käsitettä yhdessä pelissä. Teksti 22 kielellä, ääniraita englanniksi ja slovakiksi."
+    "description": "Miten tekoäly toimii ja mikä voi mennä pieleen? 149 käsitettä yhdessä pelissä. Teksti 22 kielellä, ääniraita englanniksi, espanjaksi ja slovakiksi."
   },
   "lt": {
     "k": [
@@ -1017,7 +1017,7 @@ window.HOTEL.awards = {
     "error": "Nepavyko sukurti failo.",
     "open": "Atverti pažymėjimą",
     "headline": "DI saugumas ir valdysena",
-    "description": "Kaip veikia DI ir kas gali nepavykti? 149 sąvokos viename žaidime. Tekstas 22 kalbomis, įgarsinimas anglų ir slovakų kalbomis."
+    "description": "Kaip veikia DI ir kas gali nepavykti? 149 sąvokos viename žaidime. Tekstas 22 kalbomis, įgarsinimas anglų, ispanų ir slovakų kalbomis."
   },
   "lv": {
     "k": [
@@ -1068,7 +1068,7 @@ window.HOTEL.awards = {
     "error": "Neizdevās izveidot failu.",
     "open": "Atvērt apliecību",
     "headline": "MI drošība un pārvaldība",
-    "description": "Kā darbojas MI un kas var noiet greizi? 149 jēdzieni vienā spēlē. Teksts 22 valodās, audio angļu un slovāku valodā."
+    "description": "Kā darbojas MI un kas var noiet greizi? 149 jēdzieni vienā spēlē. Teksts 22 valodās, audio angļu, spāņu un slovāku valodā."
   },
   "et": {
     "k": [
@@ -1119,6 +1119,6 @@ window.HOTEL.awards = {
     "error": "Faili ei õnnestunud luua.",
     "open": "Ava tunnistus",
     "headline": "Tehisintellekti turvalisus ja juhtimine",
-    "description": "Kuidas tehisintellekt töötab ja mis võib viltu minna? 149 mõistet ühes mängus. Tekst 22 keeles, heli inglise ja slovaki keeles."
+    "description": "Kuidas tehisintellekt töötab ja mis võib viltu minna? 149 mõistet ühes mängus. Tekst 22 keeles, heli inglise, hispaania ja slovaki keeles."
   }
 };
