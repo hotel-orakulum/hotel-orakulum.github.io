@@ -1,4 +1,5 @@
-const VERSION = 'orakulum-1.7.5';
+const VERSION = 'orakulum-1.7.5.1';
+// 1.7.5 and this worker use identical packs. Keep the 1.7.4 audio fallback.
 const PREVIOUS = 'orakulum-1.7.4';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'catalogue.js', 'sk.js', 'en.js', 'cs.js',
   'speech.css', 'speech-i18n.js', 'speech-index.js', 'speech.js',
@@ -23,6 +24,7 @@ const FILES = ['./', 'index.html', 'style.css', 'app.js', 'catalogue.js', 'sk.js
 const guide = ['about/', 'about/about.css', 'about/hotel.svg', 'about/about.js', 'about/breakfast.mp3', 'about/breakfast-sk.mp3', 'about/breakfast-es.mp3',
   ...FILES.filter(f => /^[a-z]{2}\.js$/.test(f) && f !== 'sw.js').map(f => 'about/' + f.slice(0, 2) + '/')];
 FILES.push(...guide);
+const samples = new Set(guide.filter(f => f.endsWith('.mp3')).map(f => new URL(f, self.registration.scope).pathname));
 
 // Reject a mixed release while a CDN is still serving an older file.
 const UPDATED_SCRIPTS = {
@@ -213,5 +215,8 @@ self.addEventListener('fetch', e => {
   const about = new URL('about/', self.registration.scope);
   const isGuide = url.href.startsWith(about.href) || url.pathname === about.pathname.slice(0, -1);
   const want = e.request.mode === 'navigate' && !isGuide ? './' : e.request;
-  e.respondWith(releaseFor(e.request.mode === 'navigate').then(v => caches.open(v)).then(c => c.match(want, { ignoreSearch: true })).then(hit => hit || fetch(e.request)));
+  // Pages varies by Accept-Encoding. Only the three fixed guide MP3s have
+  // identical decoded bytes for the precache fetch and the player's range request.
+  const options = { ignoreSearch: true, ignoreVary: samples.has(url.pathname) };
+  e.respondWith(releaseFor(e.request.mode === 'navigate').then(v => caches.open(v)).then(c => c.match(want, options)).then(hit => hit || fetch(e.request)));
 });
