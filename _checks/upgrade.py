@@ -40,6 +40,44 @@ def version(root):
     return re.search(r"""const VERSION\s*=\s*['"]([^'"]+)['"]""", worker)[1]
 
 
+def download_tracks(page):
+    # Use the previous release's own downloader and index, even if it predates the finale.
+    page.locator('.sound-toggle:visible').first.click()
+    for lang in ('sk', 'en', 'es'):
+        page.select_option('dialog .track select', lang)
+        page.click('dialog .download')
+        page.wait_for_function("""() => document.querySelector('dialog progress').value === 1
+            && !document.querySelector('dialog .remove').disabled""", timeout=90000)
+    page.click('dialog .dismiss')
+    return page.evaluate("""() => Object.values(hotelSpeechTracks)
+        .flatMap(track => track.packs.map(([hash]) => hash))""")
+
+
+def verify_offline_tracks(page, previous):
+    # The worker must add new voice packs before the update goes live and retain
+    # previously cached packs for older tabs. A later upgrade can reuse the finale.
+    page.evaluate("""async previous => {
+        const cache = await caches.open('hotel-speech:/');
+        const url = hash => new URL('speech/'+hash.slice(0,20)+'.bin', document.baseURI).href;
+        const stored = new Set((await cache.keys()).map(req => req.url));
+        for (const hash of previous) {
+            if (!stored.has(url(hash))) throw Error('Lost downloaded audio: '+hash);
+        }
+        for (const lang of ['sk','en','es']) {
+            const {packs, clips} = hotelSpeechTracks[lang];
+            const [i] = clips['ui.finale'];
+            const [hash, size] = packs[i];
+            const hit = await cache.match(url(hash));
+            if (!hit) throw Error('Missing offline finale: '+lang);
+            const data = await hit.arrayBuffer();
+            const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+            const actual = Array.from(digest, x => x.toString(16).padStart(2,'0')).join('');
+            if (data.byteLength !== size || actual !== hash) throw Error('Invalid offline finale: '+lang);
+        }
+    }""", previous)
+    print('All three finale recordings available offline, previous downloads retained.')
+
+
 def verify(page, context, server, before, after):
     old, new = version(before), version(after)
     server.root = before
@@ -64,6 +102,7 @@ def verify(page, context, server, before, after):
             asset = path.lstrip('/') + ('index.html' if path.endswith('/') else '')
             assert (before / asset).read_bytes() == (after / asset).read_bytes(), f'Bump VERSION for {path}'
 
+    downloaded = download_tracks(page)
     page.click('[data-floor="1"]')
     page.click('[data-start="1"]')
     for _ in range(40):
@@ -93,6 +132,7 @@ def verify(page, context, server, before, after):
         versions = page.evaluate('caches.keys()')
         assert new in versions and old not in versions, versions
         assert page.locator('#list [data-term]').count() == 149
+    verify_offline_tracks(page, downloaded)
     for lang in ('es', 'sk', 'en'):
         response = page.goto(url + 'about/' + lang + '/')
         assert response.from_service_worker

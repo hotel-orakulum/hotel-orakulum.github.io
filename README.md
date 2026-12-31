@@ -37,7 +37,9 @@ Now imagine asking your AI assistant to summarise a supplier’s quote. In the s
 
 Across eleven floors, you’ll learn 149 AI security terms. Each one comes with a scene from the hotel and a case you might come across at work.
 
-[Enter the hotel](https://hotel-orakulum.eu/?lang=en) and choose 5, 8 or 12 new terms per shift. Take a guess if you’re unsure. The game explains the answer and brings tricky terms back for another go. You can also look up all 149 terms in the glossary.
+[Enter the hotel](https://hotel-orakulum.eu/?lang=en), choose 5, 8 or 12 new terms per shift and select **Start at the Academy**. Take a guess if you’re unsure. The game explains the answer and brings tricky terms back for another go. You can look up all 149 terms in the glossary from the start.
+
+Light every window on a floor at least once to open the next floor. Once a floor opens, it stays open even if you make a mistake during review. The first four keys unlock the next stages. When you’ve lit all 149 windows, Elemír hands you the master key and you earn a certificate for the whole course.
 
 <details>
 <summary><strong>Languages, practice and saved progress</strong></summary>
@@ -60,7 +62,9 @@ The game requires no account and uses no cookies or analytics. Answers stay in y
 
 Co se Elemír naučil a jak se takové úpravě modelu říká? To zjistíš už v prvním patře. Na dalších tě čeká třeba host, který se kvůli slevě pokouší přepsat pravidla hotelu.
 
-[Otevři hotel](https://hotel-orakulum.eu/?lang=cs), vyber si 5, 8 nebo 12 nových pojmů na směnu a klepni na **Vstoupit do hotelu**. Klidně tipuj. Každou odpověď ti hra vysvětlí a k těžším pojmům se vrátí.
+[Otevři hotel](https://hotel-orakulum.eu/?lang=cs), vyber si 5, 8 nebo 12 nových pojmů na směnu a klepni na **Začít v Akademii**. Klidně tipuj. Každou odpověď ti hra vysvětlí a k těžším pojmům se vrátí.
+
+Až v patře rozsvítíš každé okno alespoň jednou, otevře se další patro. Zůstane otevřené, i když se při opakování spleteš. První čtyři klíče ti otevřou další etapy. Až rozsvítíš všech 149 oken, Elemír ti předá generální klíč a získáš osvědčení za celý kurz.
 
 <details>
 <summary><strong>Jazyky, procvičování a uložený postup</strong></summary>
@@ -102,7 +106,9 @@ Keby niekto nadiktoval pokyn priamo asistentovi v chate, išlo by o *priame* vlo
 
 ## Prvá šichta
 
-[Otvor hru](https://hotel-orakulum.eu/?lang=sk), vyber si tempo **5, 8 alebo 12 nových pojmov** a stlač **Vojsť do hotela**. Začni v Akadémii komorníkov alebo si vyber poschodie, ktoré ťa zaujíma. K náročnejším pojmom sa hra časom vráti.
+[Otvor hru](https://hotel-orakulum.eu/?lang=sk), vyber si tempo **5, 8 alebo 12 nových pojmov** na šichtu a stlač **Začať v Akadémii**. K náročnejším pojmom sa hra časom vráti.
+
+Keď na poschodí rozsvietiš každé okno aspoň raz, otvorí sa ďalšie poschodie. Zostane otvorené, aj keď sa pri opakovaní pomýliš. Prvé štyri kľúče ti otvoria ďalšie etapy. Keď rozsvietiš všetkých 149 okien, Elemír ti odovzdá generálny kľúč a získaš osvedčenie za celý kurz.
 
 Jazyk môžeš zmeniť cez ikonu glóbusu aj uprostred otázky. Pokrok ti zostane. Pri slovenskom vysvetlení vždy nájdeš aj anglický názov pojmu.
 

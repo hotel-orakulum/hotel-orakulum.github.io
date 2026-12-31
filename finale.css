@@ -1,0 +1,85 @@
+#view .body:has(.finale) {
+  background: linear-gradient(#083744, var(--sky) 44%, #1a7279);
+}
+.finale {
+  color: var(--paper);
+  text-align: center;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2.4vh, 26px);
+  padding: clamp(14px, 3vh, 32px) 12px;
+}
+.finale h2 {
+  font-size: clamp(28px, 7vw, 52px);
+  color: var(--lemon);
+  text-wrap: balance;
+}
+.finale-art {
+  display: block;
+  flex: none;
+  width: min(100%, 94vh, 740px);
+  height: auto;
+}
+.finale p {
+  font-weight: 500;
+  font-size: clamp(18px, 4.9vw, 24px);
+  line-height: 1.35;
+  max-width: 46ch;
+  padding: 8px 10px;
+  text-wrap: balance;
+}
+.finale p:has(>.speaking) { background: #103c47 }
+.finale .voice:focus-visible { outline-color: var(--lemon) }
+
+#view:has(.finale) .act .cta {
+  hyphens: manual;
+  text-wrap: balance;
+}
+#view:has(.finale) .act .cta.dark { flex: 1 1 90px }
+#view:has(.finale) .act .cta[data-awards] { flex: 2 1 156px }
+
+/* The resting drawing is also the complete reduced-motion scene. */
+.finale-offer { transform: rotate(-15deg) }
+@media (prefers-reduced-motion: no-preference) {
+  .finale-light {
+    animation: finale-light .36s ease-out calc(.1s + var(--floor) * .115s) backwards;
+  }
+  .finale-offer {
+    animation: finale-offer 1.15s cubic-bezier(.3,.03,.19,1) 1.35s backwards;
+  }
+  .finale-glint { animation: finale-glint .55s ease-out 2.2s backwards }
+}
+@keyframes finale-light {
+  from { fill: #5a2036 }
+  65% { fill: #fffce5 }
+  to { fill: var(--lemon) }
+}
+@keyframes finale-offer {
+  from { transform: translate(16px, 39px) rotate(0) scale(.55) }
+  65% { transform: translate(0, -4px) rotate(-17deg) scale(1.03) }
+  to { transform: rotate(-15deg) }
+}
+@keyframes finale-glint {
+  from { opacity: 0 }
+  50% { opacity: 1; transform: translateY(-4px) }
+}
+@media (max-height: 690px) {
+  .finale { gap: 10px; padding-block: 12px }
+  .finale h2 { font-size: clamp(26px, 5vh, 36px) }
+  .finale-art { width: min(100%, 76vh) }
+  .finale p { font-size: 18px }
+}
+@media (max-height: 495px) and (min-width: 580px) {
+  .finale {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-content: center;
+    column-gap: 18px;
+  }
+  .finale-art { grid-area: 1 / 1 / 3; width: min(100%, 86vh); justify-self: center }
+  .finale h2 { align-self: end }
+  .finale p { font-size: 16px; align-self: start; justify-self: center }
+}

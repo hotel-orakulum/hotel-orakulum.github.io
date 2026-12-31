@@ -4,6 +4,7 @@ from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from threading import Thread
 from playwright.sync_api import sync_playwright
+from progression import check_floors, check_progression
 
 if not __debug__:
     raise RuntimeError("Run without -O")
@@ -101,19 +102,8 @@ def test(p, base):
             assert re.search(fr'property="og:{key}" content="[^"]+"',share), (code,key)
         assert json.loads(Path('manifest'+('' if code=='sk' else '-'+code)+'.webmanifest').read_text())['lang']==code
         assert p.evaluate('document.documentElement.scrollWidth <= innerWidth+1'),code
-        # Exercise navigation handlers without waiting for CSS animations on 242 dialogs.
-        assert p.evaluate("""async ()=>{
-          for (const f of HOTEL.floors) {
-            document.querySelector('[data-floor="'+f.n+'"]').click();
-            const v=document.querySelector('#view');
-            if(v.hidden || !v.querySelector('[data-start="'+f.n+'"]') ||
-               v.querySelectorAll('[data-term]').length!==f.ids.length ||
-               v.innerText.includes('undefined') || v.scrollWidth>v.clientWidth+1) return false;
-            await new Promise(resolve=>{window.addEventListener("popstate",resolve,{once:true});v.querySelector("[data-home]").click()});
-          }
-          return true
-        }"""),code
-        print(code,'11 floors OK',flush=True)
+        check_floors(p, code, complete=False)
+    check_progression(p, LANGS)
     p.goto(base+'?lang=en')
     p.locator('.sound-toggle:visible').first.click()
     p.check('input[name=listening][value="1"]')

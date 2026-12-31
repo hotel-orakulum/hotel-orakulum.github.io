@@ -65,4 +65,33 @@ def test(p,base):
   assert p.evaluate('testAudio.paused')
   p.click('#view [data-home]')
   print(lang,'automatic, learning, mute, interruptions and meeting sequence OK',flush=True)
+ # Start one answer before the key. A muted player can still finish, and a
+ # player listening to the lessons hears the line only after reading feedback.
+ p.evaluate("""() => {
+    const now=Date.now(), ids=HOTEL.floors.flatMap(f=>f.ids);
+    const P=Object.fromEntries(ids.map(id=>[id,[3,now+86400000,now,0]]));
+    P[ids.at(-1)][0]=2;
+    localStorage.setItem('orakulum-v1',JSON.stringify({P,M:{days:[],journey:1}}));
+ }""")
+ p.goto(base+'?lang=sk')
+ open_panel()
+ p.check('input[name=listening][value="2"]')
+ close()
+ p.click('#go')
+ p.click('[data-opt="'+p.evaluate('HOTEL.floors.at(-1).ids.at(-1)')+'"]')
+ assert not p.locator('.finale').count()
+ p.click('#view [data-k="next"]')
+ assert played().endswith('/sk/ui.finale.mp3')
+ assert p.locator('.finale-window').count()==149
+ p.click('#view [data-home]')
+ p.wait_for_selector('#view',state='hidden')
+ assert p.evaluate('testAudio.paused')
+ open_panel()
+ p.check('input[name=listening][value="0"]')
+ close()
+ p.evaluate('played.length=0')
+ p.click('#replay button')
+ assert p.locator('.finale q').is_visible()
+ assert p.evaluate('testAudio.paused && !played.length')
+ print('Voiced master key, stop and muted replay OK',flush=True)
 if __name__=='__main__':b.run(test)

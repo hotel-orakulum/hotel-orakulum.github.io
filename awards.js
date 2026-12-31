@@ -1,11 +1,11 @@
-window.HotelAwards = function createAwards({view, show, elemir, litOnce, escapeHtml: esc, context, active}) {
+window.HotelAwards = function createAwards({
+  view, show, elemir, escapeHtml: esc, context, active,
+  journey, stages, master, journeyText
+}) {
   const brand = 'hotel-orakulum.eu';
   const shareRoot = new URL('https://hotel-orakulum.eu/about/');
-  const stages = [[1,2], [3,4], [5,6,7], [8,9], [10,11]];
-  const groups = stages.map(group => group.flatMap(n => HOTEL.floors[n - 1].ids));
   const metals = ['#ca8959','#9cabb8','#d59f2a','#b0cdd1','#f0c66c'];
   const roman = ['I', 'II', 'III', 'IV', 'V'];
-  const earned = () => groups.map(ids => ids.every(id => litOnce.has(id)));
   const copy = () => HOTEL.awards[context().language];
   const key = color => `<svg class="aw-key" viewBox="0 0 30 58" fill="none" stroke="${color}" stroke-width="4" aria-hidden="true">
     <circle cx="15" cy="14" r="10"/><path d="M15 24V56M15 43H26M15 53H23"/></svg>`;
@@ -14,27 +14,26 @@ window.HotelAwards = function createAwards({view, show, elemir, litOnce, escapeH
   const lock = icon('<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>');
   const download = icon('<path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/>');
   const $ = sel => view.querySelector(sel);
-  function entry() {
-    const u = copy(), keys = earned(), count = keys.filter(Boolean).length;
+  function entry({keys}) {
+    const u = copy(), count = keys.filter(Boolean).length;
     return `<button data-awards="keys">${key(metals[keys.lastIndexOf(true)] || 'currentColor')}<span>${u.heading}</span><b>${count}/5</b></button>
       <button data-awards="game" aria-label="${u.game}" title="${u.game}">${send}</button>`;
   }
 
-  function result(before) {
+  function result(before, {keys, complete}) {
     if (!before) return '';
-    const u = copy(), keys = earned();
+    const u = copy();
     const won = keys.flatMap((ok,i) => ok && !before[i] ? [i] : []);
     if (!won.length) return '';
-    const full = keys.every(Boolean);
-    return `<button class="aw-won" data-awards="${full ? 5 : won[0]}">
+    return `<button class="aw-won" data-awards="${complete ? 5 : won[0]}">
       ${key(metals[won[0]])}<span>${u.newKey}<strong>${won.map(i => u.k[i]).join(' · ')}</strong>
-      ${full ? u.t[5] + ' · ' : ''}${u.open}</span><span aria-hidden="true">›</span></button>`;
+      ${complete ? u.t[5] + ' · ' : ''}${u.open}</span><span aria-hidden="true">›</span></button>`;
   }
 
   function initial(mode) {
-    const keys = earned();
+    const {keys, complete} = journey();
     const stage = /^[0-5]$/.test(mode) ? +mode :
-      keys.every(Boolean) ? 5 : Math.max(0, keys.lastIndexOf(true));
+      complete ? 5 : Math.max(0, keys.lastIndexOf(true));
     return { k: 'awards', kind: mode === 'game' ? 'game' : 'cert', stage, previous: stage === 5 ? 4 : stage,
       name: '', date: new Date() };
   }
@@ -56,7 +55,7 @@ window.HotelAwards = function createAwards({view, show, elemir, litOnce, escapeH
         }).join('')}</section>`).join('')}</details>`;
   }
 
-  function rack(s, u, keys) {
+  function rack(s, u, {keys, complete}) {
     const i = s.stage, full = i === 5;
     return `<div class="aw-keys" role="group" aria-label="${esc(u.unlocked)}">
       ${keys.map((has, j) => `<button data-stage="${j}" data-locked="${!has}" aria-pressed="${j === i}"
@@ -65,21 +64,24 @@ window.HotelAwards = function createAwards({view, show, elemir, litOnce, escapeH
         <span>${u.k[j]}</span><b>${roman[j]}</b>${has ? '' : lock}</button>`).join('')}</div>
       <div class="aw-meta">
         <span>${full ? u.t[5] : `${u.stage} ${roman[i]} · ${u.k[i]}`}</span>
-        <button data-full aria-pressed="${full}">${keys.every(Boolean) ? '' : lock}${u.all}</button>
+        <button data-full aria-pressed="${full}">${complete ? '' : lock}${u.all}</button>
       </div>`;
   }
 
-  function locked(i, u, keys) {
+  function locked(i, u, {keys, current, rows, milestones}) {
     const full = i === 5;
-    const count = full ? keys.filter(Boolean).length : groups[i].filter(id => litOnce.has(id)).length;
-    const total = full ? 5 : groups[i].length;
+    const count = full ? keys.filter(Boolean).length : milestones[i].count;
+    const total = full ? keys.length : milestones[i].total;
+    const floors = full ? [] : stages[i].slice();
+    if (i === master && !floors.includes(current.n)) floors.unshift(current.n);
     return `<section class="aw-locked">
       <div>${lock}${u.locked}</div><h3>${u.t[i]}</h3>
       <div class="aw-count"><progress max="${total}" value="${count}" aria-label="${esc(u.t[i])}"></progress><b>${count} / ${total}</b></div>
-      <p>${full ? u.fullRule : u.rule}</p>
-      ${full ? '' : `<div class="aw-floors">${stages[i].map(n => {
+      <p>${full ? u.fullRule : i === master ? journeyText('needAll') : u.rule}</p>
+      ${full ? '' : `<div class="aw-floors">${floors.map(n => {
         const f = context().FLOORS[n - 1];
-        return `<button data-floor="${n}"><span>${n}. ${esc(f.name)}</span><b>${f.ids.filter(id => litOnce.has(id)).length} / ${f.ids.length}</b> ›</button>`;
+        const row = rows[n - 1];
+        return `<button data-floor="${n}"><span>${n}. ${esc(f.name)}</span><b>${row.open ? row.count + ' / ' + f.ids.length : journeyText('locked')}</b> ›</button>`;
       }).join('')}</div>`}
     </section>`;
   }
@@ -104,16 +106,16 @@ window.HotelAwards = function createAwards({view, show, elemir, litOnce, escapeH
 
   function render(focus) {
     const s = active(), u = copy(), game = s.kind === 'game', i = s.stage;
-    const keys = earned();
-    const available = game || (i === 5 ? keys.every(Boolean) : keys[i]);
+    const route = journey();
+    const available = game || (i === 5 ? route.complete : route.keys[i]);
     const label = u.heading;
     show(`<span class="ti">${label}</span>`, `<div class="aw-panel">
       <div class="aw-tabs" role="group" aria-label="${esc(u.preview)}">
         <button data-kind="cert" aria-pressed="${!game}">${u.tab}</button>
         <button data-kind="game" aria-pressed="${game}">${u.game}</button>
       </div>
-      ${game ? '' : rack(s, u, keys)}
-      ${available ? editor(game, u) : locked(i, u, keys)}
+      ${game ? '' : rack(s, u, route)}
+      ${available ? editor(game, u) : locked(i, u, route)}
       ${syllabus(game ? 5 : i, u)}
     </div>`);
     if (game) bindGameLink(u);
@@ -227,5 +229,5 @@ window.HotelAwards = function createAwards({view, show, elemir, litOnce, escapeH
       render('[data-full]');
     }
   });
-  return { entry, earned, result, initial, render };
+  return { entry, result, initial, render };
 };
