@@ -6,6 +6,8 @@ Removing one track preserves the other two, including any recordings they share.
 
 All three tracks use synthetic voices for fictional characters generated with ElevenLabs Eleven v4 on a paid Creator plan. The files are edited, levelled and encoded as MP3. Playback uses the static files on this site without microphone access or calls to ElevenLabs.
 
+Version 1.8 adds one line from Elemír when he hands over the master key. Each track stores it in a separate pack so existing downloads only need that line. The finale follows the player's narration and speed settings.
+
 The MIT licence covers the program code. No separate permission for commercial reuse of the recordings is granted here.
 
 ## Previous English recordings (version 1.6)

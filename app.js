@@ -15,6 +15,9 @@
   let translating = false;
   const { languages } = HOTEL;
   const termIds = HOTEL.floors.flatMap(f => f.ids);
+  const stages = [[1,2], [3,4], [5,6,7], [8,9], [10,11]];
+  const groups = stages.map(group => group.flatMap(n => HOTEL.floors[n - 1].ids));
+  const master = stages.length - 1;
   const languageKey = 'orakulum-language';
   const storageKey = 'orakulum-v1', reviewDays = [ 0, 0, 0, 1, 3, 7, 16, 35, 90 ];
   const supported = code => Object.hasOwn(languages, code);
@@ -63,6 +66,7 @@
     const template = typeof value === 'string' ? value : value[plural.select(args.n)] ?? value.other;
     return template.replace(/\{(\w+)\}/g, (_, name) => args[name]);
   }
+  const journeyText = (key, args = {}) => HOTEL.journey[language][key].replace(/\{(\w+)\}/g, (_, name) => args[name]);
   function rememberLanguage() {
     try {
       localStorage.setItem(languageKey, language);
@@ -93,7 +97,7 @@
     for (const el of document.querySelectorAll('[data-text]')) el.textContent = tr(el.dataset.text);
     const licence = $('[data-text="licence"]');
     const code = {sk:'Kód',cs:'Kód',en:'Code',de:'Code',fr:'Code',pl:'Kod',es:'Código',it:'Codice',pt:'Código',el:'Κώδικας',hu:'Kód',bg:'Код',da:'Kode',et:'Kood',fi:'Koodi',hr:'Kôd',lt:'Kodas',lv:'Kods',nl:'Code',ro:'Cod',sl:'Koda',sv:'Kod'};
-    licence.textContent = 'Hotel Orákulum 1.7.5 · '+code[language]+' (MIT)';
+    licence.textContent = 'Hotel Orákulum 1.8.0 · '+code[language]+' (MIT)';
     speech.home();
     $('#languages').innerHTML = languageMenu();
     $('#q').placeholder = tr('search', { n: languageList.length });
@@ -141,6 +145,7 @@
 
 
   const emptyProgress = (tempo = 5, reset = 0) => ({
+    journey: 1,
     tempo,
     days: [],
     duels: {},
@@ -153,11 +158,9 @@
   // awards even if a later review lowers its current level.
   const litOnce = new Set();
   let lastSave = null;
-  function rememberLights(p, previous) {
+  function savedLights(p, previous) {
     const lowered = new Set(Array.isArray(previous) ? previous : []);
-    for (const id of termIds) {
-      if (p[id] && (p[id][0] >= 3 || lowered.has(id))) litOnce.add(id);
-    }
+    return new Set(termIds.filter(id => p[id] && (p[id][0] >= 3 || lowered.has(id))));
   }
   function snapshot() {
     const A = termIds.filter(id => litOnce.has(id) && progress[id]?.[0] < 3);
@@ -189,6 +192,7 @@
       }
       stats.meet = Math.max(stats.meet || 0, m.meet || 0);
       stats.meetPlayed = stats.meetPlayed || m.meetPlayed === true || stats.meet > 0;
+      if (m.legacyMaster) stats.legacyMaster = true;
     }
     stats.reset = r;
   };
@@ -218,10 +222,13 @@
     }
     m.meet = Number.isInteger(o.M.meet) ? Math.max(0, Math.min(10, o.M.meet)) : 0;
     m.meetPlayed = o.M.meetPlayed === true || m.meet > 0;
-    return {
-      p,
-      m
-    };
+    const lights = savedLights(p, o.A);
+    // Before 1.8 the last two floors alone awarded the master key. Preserve
+    // that award on its own save, never infer it from a merge of partial saves.
+    if ((o.M.journey == null || o.M.legacyMaster === true) && groups[master].every(id => lights.has(id))) {
+      m.legacyMaster = true;
+    }
+    return {p, m, lights};
   }
   // Loading, changing language and viewing awards never rewrite a save.
   // Reconcile another tab's answers before writing our own.
@@ -229,7 +236,7 @@
     const raw = localStorage.getItem(storageKey);
     if (raw === lastSave) return false;
     const data = raw && JSON.parse(raw);
-    const {p, m} = raw ? readProgress(data) : {p: {}, m: emptyProgress()};
+    const {p, m, lights} = raw ? readProgress(data) : {p: {}, m: emptyProgress(), lights: []};
     if (!raw || m.reset !== stats.reset) {
       progress = {};
       stats = emptyProgress(m.tempo);
@@ -238,7 +245,7 @@
     }
     if (!keepTempo) stats.tempo = m.tempo;
     mergeProgress(p, m);
-    rememberLights(p, data?.A);
+    for (const id of lights) litOnce.add(id);
     for (const id of litOnce) if (!progress[id]) litOnce.delete(id);
     lastSave = raw;
     return true;
@@ -324,17 +331,53 @@
   const elemir = (prop, mood) => `<g><path d="M52 200q-2-66 22-76l26-9 26 9q26 10 24 76z" fill="#2b0f1d"/><path d="M118 118l8 6q26 10 24 76h-16z" fill="#160610"/>\n<path d="M86 116l14 44 15-44z" fill="#fff5e6"/><path d="M100 127l-15-8v17zM100 127l15-8v17z" fill="#e2523c"/><circle cx="100" cy="127" r="4" fill="#a83322"/><circle cx="100" cy="148" r="2.2" fill="#2b0f1d"/>\n<path d="M89 100h22v16q-11 9-22 0z" fill="#d99b78"/><circle cx="66" cy="70" r="8" fill="#e5ae89"/><circle cx="134" cy="70" r="8" fill="#d99b78"/>\n<path d="M68 58q0-34 32-34t32 34v18q0 34-32 34t-32-34z" fill="#f6c9a4"/><path d="M118 29q14 9 14 29v18q0 27-20 33 12-14 12-36z" fill="#e5ae89"/>\n<path d="M66 60q-4-42 36-42 36 0 32 42-5-22-20-26-24 6-40-3-5 8-8 29z" fill="#2b0f1d"/><path d="M80 25q16-5 30 0" stroke="#5d2b42" stroke-width="3" fill="none"/>\n<circle cx="69" cy="52" r="4" fill="#ffe27a"/><path d="M66.500 52h5" stroke="#2b0f1d" stroke-width="1.500"/>\n${mood === 'bad' ? '<path d="M78 52q8-9 16-3M108 49q8-6 16 3" stroke="#2b0f1d" stroke-width="4" fill="none" stroke-linecap="round"/>' : '<path d="M79 56q7-5 14-1M108 55q7-4 14 1" stroke="#2b0f1d" stroke-width="4" fill="none" stroke-linecap="round"/>'}\n${mood === 'ok' ? '<path d="M81 69q5-6 11 0" stroke="#2b0f1d" stroke-width="3.500" fill="none" stroke-linecap="round"/>' : '<circle cx="86" cy="67" r="3.800" fill="#2b0f1d"/>'}\n<circle cx="114" cy="67" r="10.500" fill="#fff5e655" stroke="#ffe27a" stroke-width="3"/><circle cx="113" cy="67" r="3.800" fill="#2b0f1d"/><path d="M124 71q8 24-4 50" stroke="#ffe27a" stroke-width="1.800" fill="none"/>\n<path d="M99 70q-7 12 2 13" stroke="#c98563" stroke-width="3" fill="none" stroke-linecap="round"/>\n${mood === 'bad' ? '<ellipse cx="100" cy="99" rx="5" ry="5" fill="#8d2f4b"/>' : '<path d="M91 97q9 7 18 0" stroke="#8d2f4b" stroke-width="3" fill="none" stroke-linecap="round"/>'}\n<path d="M100 87q-9-4-15 3-5 5-10 1 4 10 14 7 8-2 11-7 3 5 11 7 10 3 14-7-5 4-10-1-6-7-15-3z" fill="#2b0f1d"/>\n<path d="M60 134q-22 4-28 22" stroke="#2b0f1d" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M60 134q-14 3-21 11" stroke="#4a2234" stroke-width="3" fill="none"/>\n<circle cx="32" cy="152" r="9" fill="#fff5e6"/><ellipse cx="32" cy="139" rx="38" ry="6.500" fill="#c9b9a0"/><ellipse cx="32" cy="136" rx="38" ry="6" fill="#fff5e6"/><g transform="translate(32 137)">${props[prop] || ''}</g></g>`;
   const stage = (f, mood, sm) => `<div class="stage${sm ? ' sm' : ''}" style="background:${f.color}"><u>${f.n}. ${f.name}</u><svg viewBox="-10 10 170 ${sm ? 146 : 182}" aria-hidden="true">${elemir(f.prop, mood)}</svg></div>`;
   $('#who').innerHTML = elemir('mail');
+  $('#lobby-host').innerHTML = elemir('key');
+
+  // Navigation and awards use first lights. A review may dim a window but
+  // never closes a floor. A started floor in an older save stays playable.
+  function journey() {
+    const counts = FLOORS.map(f => f.ids.filter(id => litOnce.has(id)).length);
+    const current = FLOORS.find((f, i) => counts[i] < f.ids.length);
+    const rows = FLOORS.map((f, i) => {
+      const state = counts[i] === f.ids.length ? 'complete' : f === current ? 'current'
+        : f.ids.some(level) ? 'unlocked' : 'locked';
+      return {state, count: counts[i], open: state !== 'locked'};
+    });
+    const milestones = groups.map((ids, i) => {
+      const required = i === master ? termIds : ids;
+      const count = required.filter(id => litOnce.has(id)).length;
+      return {count, total: required.length, earned: count === required.length || (i === master && !!stats.legacyMaster)};
+    });
+    return {current, rows, milestones, keys: milestones.map(m => m.earned), complete: !current};
+  }
+  const floorProgress = (f, row) => journeyText('progress', { n: row.count, total: f.ids.length });
+  const floorIcon = state => {
+    const path = state === 'locked' ? '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>'
+      : state === 'complete' ? '<path d="m4 12 5 5L20 6"/>' : '<path d="M4 12h16m-7-7 7 7-7 7"/>';
+    return `<svg class="floor-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+  };
+  function shiftPlan(selected) {
+    const route = journey(), target = selected || route.current;
+    const unseen = target ? target.ids.filter(id => !level(id)) : [];
+    // Let the player finish a floor immediately without waiting for tomorrow
+    // or filling its last shift with reviews from elsewhere.
+    const finishing = target && !unseen.length && route.rows[target.n - 1].state !== 'complete';
+    const pool = selected ? selected.ids : FLOORS.flatMap((f, i) => route.rows[i].open ? f.ids : []);
+    const due = finishing ? target.ids.filter(id => !litOnce.has(id)) : pool.filter(isDue);
+    const fresh = unseen.slice(0, due.length > 14 ? 3 : stats.tempo);
+    return {route, target, finishing, due, fresh};
+  }
   const awards = window.HotelAwards && HOTEL.awards && window.HotelAwards({
-    view, show, elemir, litOnce, escapeHtml,
+    view, show, elemir, escapeHtml, journey, stages, master, journeyText,
     context: () => ({ language, pack, terms, FLOORS }),
     active: () => screenState
   });
 
-  const nextFresh = (floor, n) => (floor ? floor.ids : termIds).filter(id => !level(id)).slice(0, n);
-  const windowsLit = n => tr('lit', { n, total: termIds.length });
+  const windowsLit = n => journeyText('progress', { n, total: termIds.length });
+  const windowClass = id => `w l${lightLevel(level(id))}${level(id) < 3 && litOnce.has(id) ? ' was-lit' : ''}`;
   const roundSize = (due, fresh) => [
     due && tr('review', { n: Math.min(12, due) }),
-    fresh && tr('newTerms', { n: Math.min(due > 14 ? 3 : stats.tempo, fresh) })
+    fresh && tr('newTerms', { n: fresh })
   ].filter(Boolean).join(', ');
 
   // The dialog owns the update control while it is open. An inert overlay
@@ -353,20 +396,25 @@
   }
 
   function renderHome() {
+    const {route, target, finishing, due, fresh} = shiftPlan();
     $('#house').innerHTML = '<svg class="roof" viewBox="0 0 400 44" preserveAspectRatio="none" aria-hidden="true"><path d="M0 44V32h60V20h70V8h140v12h70v12h60v12z" fill="#d95f45"/><path d="M12 32h48v-4H12zM72 20h58v-4H72zM142 8h116V4H142zM270 20h58v-4h-58zM340 32h48v-4h-48z" fill="#ffe27a"/></svg>' + [ ...FLOORS ].reverse().map(f => {
-      const n = f.ids.filter(i => level(i) > 2).length;
-      return `<button class="floor" data-floor="${f.n}" aria-label="${tr('floorLabel', {floor: f.n, title: f.title, lit: n, total: f.ids.length})}"><b><i>${f.n}</i>${f.name}</b><span class="wins">${f.ids.map(i => `<span class="w l${lightLevel(level(i))}"></span>`).join('')}</span></button>`;
-    }).join('') + `<svg class="ground" viewBox="0 0 400 112" aria-hidden="true"><path d="M0 0h400v112H0z" fill="#f0785a"/><path d="M388 0h12v112h-12z" fill="#0000000f"/><path d="M24 24h58v56H24zM318 24h58v56h-58z" fill="#5a2036"/><path d="M24 24h58v10H24zM318 24h58v10h-58z" fill="#0003"/><path d="M53 24v56M347 24v56" stroke="#d95f45" stroke-width="4"/><path d="M160 26h80v86h-80z" fill="#ffe27a"/><path d="M220 26h20v86h-20z" fill="#f5c95c"/><path d="M200 26v86" stroke="#d95f45" stroke-width="4"/><circle cx="193" cy="74" r="3" fill="#2b0f1d"/><circle cx="207" cy="74" r="3" fill="#2b0f1d"/><path d="M142 8h116l12 24H130z" fill="#fff5e6"/><path d="M165 8h23l-3 24h-28zM212 8h23l8 24h-28z" fill="#8d2f4b"/><path d="M130 32h140v5H130z" fill="#2b0f1d"/><g transform="translate(236 12) scale(.56)">${elemir('key')}</g><path d="M0 108h400v4H0z" fill="#2b0f1d"/></svg>`;
-    const due = termIds.filter(isDue).length;
-    const fresh = nextFresh(null, stats.tempo).length;
-    const on = termIds.filter(i => level(i) > 2).length;
+      const row = route.rows[f.n - 1];
+      const label = [tr('floor', {floor: f.n}), f.title, journeyText(row.state), floorProgress(f, row)].join(', ');
+      const windows = f.ids.map(id => `<span class="${windowClass(id)}"></span>`);
+      return `<button class="floor is-${row.state}" data-floor="${f.n}" aria-label="${escapeHtml(label)}"${f === target ? ' aria-current="step"' : ''}><b><i>${f.n}</i>${f.name}</b><span class="wins">${windows.join('')}</span>${floorIcon(row.state)}</button>`;
+    }).join('') + `<svg class="ground" viewBox="0 0 400 112" aria-hidden="true"><path d="M0 0h400v112H0z" fill="#f0785a"/><path d="M388 0h12v112h-12z" fill="#0000000f"/><path d="M24 24h58v56H24zM318 24h58v56h-58z" fill="#5a2036"/><path d="M24 24h58v10H24zM318 24h58v10h-58z" fill="#0003"/><path d="M53 24v56M347 24v56" stroke="#d95f45" stroke-width="4"/><path d="M160 26h80v86h-80z" fill="#ffe27a"/><path d="M220 26h20v86h-20z" fill="#f5c95c"/><path d="M200 26v86" stroke="#d95f45" stroke-width="4"/><circle cx="193" cy="74" r="3" fill="#2b0f1d"/><circle cx="207" cy="74" r="3" fill="#2b0f1d"/><path d="M142 8h116l12 24H130z" fill="#fff5e6"/><path d="M165 8h23l-3 24h-28zM212 8h23l8 24h-28z" fill="#8d2f4b"/><path d="M130 32h140v5H130z" fill="#2b0f1d"/><g fill="#ffe27a" stroke="#8d2f4b" stroke-width="3"><circle cx="112" cy="55" r="8"/><circle cx="288" cy="55" r="8"/></g><path d="M0 108h400v4H0z" fill="#2b0f1d"/></svg>`;
     const days = streak(), any = Object.keys(progress).length;
     $('.sub').textContent = any
-      ? windowsLit(on) + (days > 1 ? ' ' + tr('streak', { n: days }) : '')
+      ? windowsLit(litOnce.size) + (days > 1 ? ' · ' + tr('streak', { n: days }) : '')
       : tr('subtitle');
-    const go = !any ? tr('enter') : due || fresh ? tr('start') : tr('done');
-    const note = !any ? tr('first') + ' · ' + tr('newTerms', { n: fresh })
-      : due || fresh ? roundSize(due, fresh) : tr('duelPractice');
+    $('#journey-status').innerHTML = !any
+      ? `<span class="welcome">${journeyText('welcome', {total: target.ids.length})}</span>`
+      : target ? `<strong>${target.n}. ${target.name}</strong> <span class="journey-progress">${floorProgress(target, route.rows[target.n - 1])}</span>` : '';
+    $('#replay').innerHTML = route.complete ? `<button data-k="finale">${journeyText('replay')}</button>` : '';
+    const go = !any ? journeyText('start') : finishing ? journeyText('finish')
+      : target ? journeyText('continue') : due.length ? tr('start') : tr('done');
+    const note = !any ? tr('first') + ' · ' + tr('newTerms', { n: fresh.length })
+      : due.length || fresh.length ? roundSize(due.length, fresh.length) : tr('duelPractice');
     $('#go').innerHTML = `${go}<small>${note}</small>`;
     $('#tempo').innerHTML = [ 5, 8, 12 ].map(n =>
       `<button data-tempo="${n}" aria-pressed="${n === stats.tempo}">${n}</button>`
@@ -375,7 +423,7 @@
     $('#m1').textContent = perfect ? tr('perfect', { n: perfect, total: DUELS.length }) : tr('pairs', { n: DUELS.length });
     $('#m2').textContent = stats.meetPlayed ? tr('best', { n: stats.meet }) : tr('ten');
     $('#m3').textContent = tr('dictate');
-    if (awards && $('#award-entry')) $('#award-entry').innerHTML = awards.entry();
+    if (awards && $('#award-entry')) $('#award-entry').innerHTML = awards.entry(route);
     $('#reset').innerHTML = any || stats.meetPlayed || Object.keys(stats.duels).length
       ? `<button data-reset="1">${tr('reset')}</button>` : '';
     showDictionary();
@@ -384,7 +432,7 @@
   function termDetails(t) {
     const related = t.x.map(i => shortName(terms[i])).join(', ');
     return `<details class="t" data-term="${t.id}">
-      <summary><span class="w l${lightLevel(level(t.id))}"></span><b lang="en">${t.en}</b>${localLabel(t.label)}${say(t,'en',t.en)}</summary>
+      <summary><span class="${windowClass(t.id)}"></span><b lang="en">${t.en}</b>${localLabel(t.label)}${say(t,'en',t.en)}</summary>
       <dl>
         <div><dt>${tr('image')}</dt><dd>${t.s}${say(t,'s',tr('image'))}</dd></div>
         <div><dt>${tr('definition')}</dt><dd>${t.d}${say(t,'d',tr('definition'))}</dd></div>
@@ -451,6 +499,7 @@
       switch (screenState?.k) {
         case 'floor': floor(screenState.n); break;
         case 'end': showResult(); break;
+        case 'finale': showFinale(); break;
         case 'awards': awards.render(); break;
         case 'duels': duels(); break;
         case 'duel': duelStep(); break;
@@ -533,6 +582,7 @@
       return speech.auto(s.open ? id+'en '+id+'d '+id+'u' : id+(s.k==='r'?'c':'en'));
     }
     if (!v) return;
+    if (v.k === 'finale') return speech.auto('ui.finale', true);
     if (v.k==='duel' && v.n<4) {
       const d=DUELS[v.i], i=v.q[v.n], id='duels.'+d.id+'.';
       speech.auto(v.a==null ? id+'q.'+i : id+(d.q[i][1]?'b':'a')+' '+id+'rule');
@@ -605,18 +655,14 @@
     return shuffle([ id, ...[ ...near.slice(0, 2), ...same, ...any ].slice(0, 3) ]);
   }
 
-  function start(floor) {
-    const keysBefore = awards?.earned();
-    let due = termIds.filter(isDue);
-    if (floor) {
-      due = due.filter(i => terms[i].f === floor);
-    }
-    due.sort((a, b) => progress[a][1] - progress[b][1]);
-    const fresh = nextFresh(floor, due.length > 14 ? 3 : stats.tempo);
-    due = shuffle(due.slice(0, 12));
+  function start(selected) {
+    const {route, target, due: reviews, fresh} = shiftPlan(selected);
+    if (selected && !route.rows[selected.n - 1].open) return floor(selected.n);
+    reviews.sort((a, b) => progress[a][1] - progress[b][1]);
+    const due = shuffle(reviews.slice(0, 12));
     if (!due.length && !fresh.length) {
-      if (floor) {
-        const w = shuffle(floor.ids).sort((a, b) => level(a) - level(b) || (practiceCounts.get(a) || 0) - (practiceCounts.get(b) || 0)).slice(0, 8);
+      if (selected) {
+        const w = shuffle(selected.ids).sort((a, b) => level(a) - level(b) || (practiceCounts.get(a) || 0) - (practiceCounts.get(b) || 0)).slice(0, 8);
         for (const id of w) {
           practiceCounts.set(id, (practiceCounts.get(id) || 0) + 1);
         }
@@ -629,7 +675,7 @@
           })),
           i: 0,
           bad: [],
-          before: termIds.filter(i => level(i) > 2).length,
+          before: litOnce.size,
           free: 1
         };
         return step();
@@ -684,8 +730,8 @@
       bad: [],
       misses: {},
       deferred: [],
-      first: !Object.keys(progress).length, keysBefore,
-      before: termIds.filter(i => level(i) > 2).length
+      first: !Object.keys(progress).length, keysBefore: route.keys,
+      target: target?.n, currentBefore: route.current?.n, before: litOnce.size
     };
     step();
   }
@@ -743,9 +789,16 @@
   function recordAnswer(ok) {
     const s = round.q[round.i], id = s.id;
     if (!round.free) {
+      const last = !litOnce.has(id) && litOnce.size === termIds.length - 1;
       grade(id, ok);
+      // Keep the correct answer and explanation on screen until Next.
+      if (last && litOnce.has(id)) round.finale = true;
     }
     if (ok) {
+      // A missed scene may return without its case on a later shift.
+      if (s.k === 's' && !litOnce.has(id) && !round.q.slice(round.i + 1).some(item => item.id === id)) {
+        round.q.splice(round.i + 3, 0, {id, k: 'c'});
+      }
       return;
     }
     if (!round.bad.includes(id)) {
@@ -779,38 +832,73 @@
   }
 
   function finish() {
-    const on = termIds.filter(i => level(i) > 2).length;
+    const on = litOnce.size;
     screenState = {
       k: 'end', on, gain: on - round.before, left: termIds.filter(i => !level(i)).length,
-      bad: round.bad, free: round.free, floor: terms[round.q[0].id].f.n,
-      keysBefore: round.keysBefore
+      bad: round.bad, free: round.free, floor: round.target || terms[round.q[0].id].f.n,
+      keysBefore: round.keysBefore, currentBefore: round.currentBefore
     };
     round = null;
     showResult();
   }
 
   function showResult() {
-    const { on, gain, left, bad, free, floor } = screenState;
-    const caption = gain > 0 ? tr('gain', { n: gain }) : tr('lights', { n: on });
-    const more = left ? tr('remaining', { count: tr('terms', { n: left }) }) : tr('allSeen');
-    const again = !free && (left || termIds.some(isDue));
-    show(heading('end'), stage(FLOORS[floor - 1], 'ok') +
-      `<div class="pad"><div><p class="big">${gain > 0 ? '+' + gain : on}</p><p class="say">${caption}</p></div>
-        ${awards?.result(screenState.keysBefore) || ''}
-        <p>${gain > 0 ? windowsLit(on) + ' ' : ''}${more}</p><p>${reviewPlan(free)}</p>
+    const { gain, bad, free, floor, currentBefore } = screenState;
+    const {route, target, finishing, due} = shiftPlan();
+    const f = FLOORS[floor - 1], row = route.rows[floor - 1];
+    const unlocked = currentBefore && target && target.n > currentBefore;
+    const more = row.state === 'complete' ? journeyText('complete') : journeyText('remain', {n: f.ids.length - row.count});
+    const next = unlocked ? floorButton(target)
+      : !free && (target || due.length) ? actionButton('again', finishing ? journeyText('finish') : tr('again')) : '';
+    show(heading('end'), stage(f, 'ok') +
+      `<div class="pad">
+        ${gain > 0 ? `<div><p class="big">+${gain}</p><p class="say">${tr('gain', {n: gain})}</p></div>` : ''}
+        <p class="journey-progress">${floorProgress(f, row)} · ${more}</p>
+        ${awards?.result(screenState.keysBefore, route) || ''}
+        ${unlocked ? `<div class="unlocked-floor">${journeyText('unlock', {floor: target.n})} <strong>${target.title}</strong></div>` : ''}
+        <p>${reviewPlan(free)}</p>
         ${bad.length ? `<div><p class="kind">${tr('tricky')}</p>${bad.map(i => termDetails(terms[i])).join('')}</div>` : ''}
-      </div>`, actionButton('home', tr('home'), 'dark') + (again ? actionButton('again', tr('again')) : ''));
+      </div>`, actionButton('home', tr('home'), 'dark') + next);
   }
 
+  function showFinale() {
+    if (!journey().complete) return;
+    round = null;
+    screenState = {k: 'finale'};
+    const body = window.HotelFinale(elemir, FLOORS, HOTEL.awards[language].k[master], journeyText('finale'), voice('ui.finale'));
+    show(`<span class="ti">${termIds.length} / ${termIds.length}</span>`, body,
+      actionButton('home', tr('home'), 'dark') + `<button class="cta" data-awards="5">${journeyText('certificate')}</button>`);
+  }
+
+  const floorButton = f => `<button class="cta" data-floor="${f.n}">${journeyText('enter', {floor: f.n})}<small>${f.name}</small></button>`;
   const heading = (key, args) => `<span class="ti">${tr(key, args)}</span>`;
   function floor(n) {
     const f = FLOORS[n - 1];
+    if (!f) return;
     screenState = { k: 'floor', n };
-    const nw = f.ids.filter(i => !level(i)).length, du = f.ids.filter(isDue).length;
+    const {route, due, fresh, finishing} = shiftPlan(f);
+    const row = route.rows[n - 1];
+    if (!row.open) {
+      const current = route.current;
+      const gate = stages.findIndex(group => group.at(-1) === n - 1);
+      const needsKey = gate >= 0 && !route.keys[gate];
+      const need = needsKey ? journeyText('needKey', {key: HOTEL.awards[language].k[gate]})
+        : journeyText('need', {floor: route.rows[n - 2].state === 'complete' ? current.n : n - 1});
+      const required = needsKey ? stages[gate].map(i => FLOORS[i - 1].name).join(' · ') : '';
+      return show(heading('floor', {floor:n}), stage(f) +
+        `<div class="pad locked-floor"><div><p class="kind">${journeyText('locked')}</p>
+          <h2>${f.title}${voice('floors.'+n+'.title')}</h2><p class="topic">${f.sec}</p></div>
+          <p>${f.intro}${voice('floors.'+n+'.intro')}</p>
+          <p class="say">${need}${required ? `<small>${required}</small>` : ''}</p>
+          <div class="journey-progress"><strong>${current.n}. ${current.name}</strong> · ${floorProgress(current, route.rows[current.n - 1])}</div>
+        </div>`, floorButton(current));
+    }
+    const size = roundSize(due.length, fresh.length);
     show(heading('floor', { floor: n }), stage(f) +
       `<div class="pad"><div><h2 style="font-size:34px">${f.title}${voice('floors.'+n+'.title')}</h2><p class="topic">${f.sec}${voice('floors.'+n+'.sec')}</p></div>
+        <p class="journey-progress">${floorProgress(f, row)}</p>
         <p>${f.intro}${voice('floors.'+n+'.intro')}</p><div>${f.ids.map(i => termDetails(terms[i])).join('')}</div></div>`,
-      `<button class="cta" data-start="${n}">${tr(nw || du ? 'here' : 'practise')}<small>${nw || du ? roundSize(du, nw) : tr('cases')}</small></button>`);
+      `<button class="cta" data-start="${n}">${finishing ? journeyText('finish') : tr(size ? 'here' : 'practise')}<small>${size || tr('cases')}</small></button>`);
   }
 
   function duels() {
@@ -943,7 +1031,15 @@
   }
   const rateDefence = ok => {
     if (level(screenState.id)) {
+      const before = journey(), f = terms[screenState.id].f;
       grade(screenState.id, ok);
+      const after = journey();
+      if (!before.complete && after.complete) return showFinale();
+      if (before.rows[f.n - 1].state !== 'complete' && after.rows[f.n - 1].state === 'complete') {
+        screenState = {k: 'end', floor: f.n, gain: 1, on: litOnce.size, bad: [],
+          left: termIds.filter(i => !level(i)).length, keysBefore: before.keys, currentBefore: before.current?.n};
+        return showResult();
+      }
     }
     defence();
   };
@@ -959,11 +1055,13 @@
   }
 
   const actions = {
+    finale: showFinale,
     open() {
       round.q[round.i].open = 1;
       step();
     },
     next() {
+      if (round.finale && journey().complete) return showFinale();
       round.i++;
       step();
     },
@@ -1191,7 +1289,7 @@
       if (o.app !== 'orakulum' || o.v != null && o.v !== 1) {
         throw Error('format');
       }
-      const {p, m: settings} = readProgress(o);
+      const {p, m: settings, lights} = readProgress(o);
       try { syncProgress(); } catch { warnStorage('loadError'); }
       stats.reset = 0;
       mergeProgress(p, {
@@ -1199,7 +1297,7 @@
         reset: 0
       });
       stats.tempo = settings.tempo;
-      rememberLights(p, o.A);
+      for (const id of lights) litOnce.add(id);
       practiceCounts.clear();
       const saved = saveProgress('restore');
       home();
@@ -1272,11 +1370,19 @@
     const known = id => typeof id === 'string' && Object.hasOwn(terms, id);
     const inRange = (x, length) => Number.isInteger(x) && x >= 0 && x < length;
     const v = r.screen, group = r.round;
+    const route = journey();
+    const playable = id => route.rows[terms[id].f.n - 1].open;
     if (group) {
       if (!Array.isArray(group.q) || !inRange(group.i, group.q.length) ||
           !group.q.every(s => known(s.id) && ['m','s','c','r','x'].includes(s.k) &&
             (!s.o || s.o.every(known)) && (s.a == null || known(s.a))) ||
           !group.bad.every(known) || !group.deferred.every(known)) return false;
+      // Older versions could prepare cards from the next floor in advance.
+      // Keep the answer being reviewed, but never start a locked card.
+      if (!playable(group.q[group.i].id)) return false;
+      group.q = group.q.filter((s, i) => i <= group.i || playable(s.id));
+      group.bad = group.bad.filter(playable);
+      if (group.target != null && !route.rows[group.target - 1]?.open) return false;
     } else if (v) {
       if (v.k === 'duel' || v.k === 'meet') {
         const duel = v.k === 'duel';
@@ -1287,10 +1393,13 @@
       } else if (v.k === 'floor') {
         if (!inRange(v.n - 1, FLOORS.length)) return false;
       } else if (v.k === 'end') {
-        if (!inRange(v.floor - 1, FLOORS.length) || !v.bad.every(known) ||
+        if (!inRange(v.floor - 1, FLOORS.length) || !route.rows[v.floor - 1].open ||
+            !v.bad.every(id => known(id) && playable(id)) ||
             ![v.gain, v.on, v.left].every(Number.isInteger)) return false;
+      } else if (v.k === 'finale') {
+        if (!route.complete) return false;
       } else if (v.k === 'def') {
-        if (!known(v.id) || typeof v.text !== 'string') return false;
+        if (!known(v.id) || !playable(v.id) || typeof v.text !== 'string') return false;
       } else if (v.k === 'awards') {
         if (!awards || !inRange(v.stage, 6) || !inRange(v.previous, 5) ||
             typeof v.name !== 'string' || !(v.date instanceof Date)) return false;
@@ -1368,9 +1477,15 @@
   addEventListener('storage', event => {
     if (event.key !== storageKey && event.key !== null) return;
     try {
+      const reset = stats.reset;
       if (!syncProgress()) return;
       if (view.hidden) renderHome();
-      else if (screenState?.k === 'awards') awards.render();
+      else if (reset !== stats.reset || !lastSave) close();
+      else if (!round) {
+        if (screenState?.k === 'awards') awards.render();
+        if (screenState?.k === 'floor') floor(screenState.n);
+        if (screenState?.k === 'end') showResult();
+      }
     } catch { warnStorage('loadError'); }
   });
   home();

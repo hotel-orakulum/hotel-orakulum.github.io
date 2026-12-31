@@ -156,6 +156,42 @@ button {
   box-shadow: inset -14px -6px 0 #e6cfae;
 }
 
+.moon svg {
+  position: absolute;
+  width: 104%;
+  bottom: -11%;
+  right: 2%;
+}
+
+.lobby {
+  overflow-wrap: anywhere;
+}
+
+#journey-status:not(:empty) {
+  max-width: 22em;
+  margin-top: 12px;
+  padding-left: 12px;
+  border-left: 3px solid var(--lemon);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+#journey-status strong, #journey-status .welcome {
+  display: block;
+  color: var(--lemon);
+  font-size: 19px;
+}
+
+#journey-status .welcome { font-weight: 600 }
+
+#replay button {
+  color: var(--lemon);
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .stars {
   position: absolute;
   inset: 0 0 auto;
@@ -199,7 +235,8 @@ button {
   align-items: center;
   gap: 8px;
   width: 100%;
-  height: 40px;
+  min-height: 44px;
+  scroll-margin-block: 10px 104px;
   padding: 0 10px;
   background: var(--coral);
   border-bottom: 3px solid var(--coral2);
@@ -211,12 +248,43 @@ button {
   background: #f78c70;
 }
 
+.floor-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.floor.is-locked {
+  background: #a64d46;
+  border-color: #8f3e3a;
+  color: var(--paper);
+}
+
+.floor.is-locked .w { background: #642b3d }
+.floor.is-locked:is(:hover, :focus-visible) { background: #92413f }
+
+.floor.is-current {
+  background: #ff9670;
+  box-shadow: inset 5px 0 var(--lemon), inset -12px 0 #0000000f;
+}
+
+.floor.is-current:is(:hover, :focus-visible) { background: #ffac89 }
+.floor:focus-visible { outline-offset: -3px }
+.w.was-lit { box-shadow: inset 0 0 0 2px var(--lemon) }
+
+@media (max-width: 430px) {
+  .floor { gap: 5px; padding-inline: 6px }
+  .floor .wins { gap: 2px }
+}
+
 .floor b {
   flex: none;
   width: 104px;
   font-weight: 600;
   font-size: 15px;
-  white-space: nowrap;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
 }
 
 .floor b i {
@@ -336,15 +404,22 @@ button {
     margin-top: 0;
   }
 
+  .lobby {
+    display: flex;
+    flex-direction: column;
+    grid-row: 1/4;
+  }
+
   .top h1 {
     font-size: 64px;
     margin-top: 40px;
   }
 
   .moon {
-    left: max(5vw,calc(50% - 540px));
+    position: relative;
+    margin: auto auto 22px 18px;
     right: auto;
-    top: 330px;
+    top: auto;
     width: 190px;
     height: 190px;
     box-shadow: inset -34px -14px 0 #e6cfae;
@@ -761,6 +836,39 @@ body:has(> #toast:not([hidden])) .foot {
   color: var(--soft);
 }
 
+.locked-floor h2 {
+  margin-top: 6px;
+  font-size: clamp(26px, 7vw, 36px);
+}
+
+.locked-floor .say {
+  border-left: 4px solid var(--coral);
+  padding-inline-start: 12px;
+}
+
+.locked-floor .say small { display: block; color: var(--soft); margin-top: 4px }
+
+.pad .journey-progress {
+  color: var(--sky);
+  font-weight: 500;
+}
+
+.unlocked-floor {
+  border-radius: 12px;
+  background: var(--lemon);
+  padding: 14px 18px;
+  animation: unlock .4s ease-out;
+}
+
+.unlocked-floor strong {
+  display: block;
+  font-size: 22px;
+}
+
+@keyframes unlock {
+  from { transform: translateY(8px); opacity: .25 }
+}
+
 .say {
   font-size: clamp(20px,5.4vw,24px);
   line-height: 1.35;
@@ -1174,14 +1282,25 @@ html[lang="en"] .t summary .w {
 
 @media (max-width:819px) {
   .moon {
-    top: calc(40px + env(safe-area-inset-top));
-    right: 4%;
+    top: 53px;
+    right: 1%;
+    overflow: hidden;
     width: clamp(42px, 16vw, 78px);
     height: clamp(42px, 16vw, 78px);
   }
   .top h1 {
     font-size: clamp(31px, 9.6vw, 52px);
   }
+
+  .top .sub { max-width: min(24em, 79%); font-size: 16px }
+  .moon svg { width: 95%; right: 8% }
+  .floor { min-height: 40px }
+  .house { margin-top: 6px }
+  .roof { height: 32px }
+  #journey-status:not(:empty) { max-width: none; margin-top: 8px; line-height: 1.2 }
+  #journey-status .welcome { font-size: 16px }
+  .gobar { padding-block: 8px max(8px,env(safe-area-inset-bottom)) }
+  .gobar .cta { padding-block: 8px }
 }
 
 @media (max-width:380px) {

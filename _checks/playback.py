@@ -22,6 +22,22 @@ def run():
   p.on('pageerror',lambda e: errors.append(str(e)))
   p.set_default_timeout(12000)
   p.add_init_script("""window.played=[];window.Audio=class extends Audio{constructor(){super();window.testAudio=this;this.addEventListener('playing',()=>played.push(this.currentSrc))}}""")
+  # A completed course exposes the real finale replay and its own voice button.
+  p.goto(base)
+  p.evaluate("""() => {
+    const now=Date.now(), ids=HOTEL.floors.flatMap(f=>f.ids);
+    const P=Object.fromEntries(ids.map(id=>[id,[3,now+86400000,now,0]]));
+    localStorage.setItem('orakulum-v1',JSON.stringify({P,M:{days:[],journey:1}}));
+  }""")
+  def play_finale():
+   p.click('[data-k="finale"]')
+   p.evaluate('played.length=0')
+   p.click('#view .finale [data-speak="ui.finale"]')
+   b.wait_until(p,'played.length && testAudio.currentTime>0.1')
+   src=p.evaluate('played[0]')
+   p.click('#view [data-home]')
+   p.wait_for_selector('#view',state='hidden')
+   return src
   for lang in ['sk','en','es']:
    p.goto(base+'?lang='+lang+'&sample=tray')
    b.wait_until(p,'!!navigator.serviceWorker.controller')
@@ -63,11 +79,13 @@ def run():
     return src
    for k in ['terms.train.s']+['floors.%s.intro'%n for n in range(1,12)]+['meeting.6.claim','duels.mcp-a2a.rule']:
     assert play(k).endswith('/'+lang+'/'+k+'.mp3'),k
+   revision=index.get('direct',{}).get('ui.finale','')
+   assert play_finale()==base+'speech/direct/'+lang+'/'+(revision+'/' if revision else '')+'ui.finale.mp3',lang
    for k in ['terms.train.d','floors.11.title','meeting.6.explanation','duels.mcp-a2a.q.0']:
     faults.add('/speech/direct/'+lang+'/'+k+'.mp3')
     assert play(k).startswith('blob:')
     faults.clear()
-   print(lang,'14 direct, 4 fallback OK',flush=True)
+   print(lang,'15 direct including finale, 4 fallback OK',flush=True)
    k='floors.11.title'
    p.evaluate("""async url=>{const c=await caches.open('hotel-speech:/');const a=await (await c.match(url)).arrayBuffer();await c.put(url,new Response(new ArrayBuffer(a.byteLength)))}""",pack(k))
    assert play(k).startswith('blob:')
@@ -85,8 +103,9 @@ def run():
    ctx.set_offline(True)
    p.reload()
    for k in ['terms.train.s','floors.2.title','meeting.6.claim','duels.mcp-a2a.rule']:assert play(k).startswith('blob:')
+   assert play_finale().startswith('blob:'),lang
    ctx.set_offline(False)
-   print(lang,'corrupt cache, rapid stop, resume, offline OK',flush=True)
+   print(lang,'corrupt cache, rapid stop, resume, offline including finale OK',flush=True)
   panel()
   p.click('.remove')
   b.wait_until(p,'document.querySelector("progress").value===0 && !document.querySelector(".download").disabled')

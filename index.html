@@ -34,6 +34,7 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="awards.css">
     <link rel="stylesheet" href="speech.css">
+    <link rel="stylesheet" href="finale.css">
   </head>
   <body>
     <main id="home">
@@ -49,13 +50,17 @@
             <circle cx="12" cy="120" r="1"/>
           </g>
         </svg>
-        <span class="moon"></span>
         <div class="scene">
           <div class="language-home" id="languages"></div>
-          <div>
+          <div class="lobby">
             <h1>Hotel Orákulum</h1>
             <p class="sub">149 okien, 149 pojmov z bezpečnosti AI. Za každý zvládnutý pojem sa v hoteli rozsvieti jedno okno.</p>
+            <div id="journey-status"></div>
             <div id="award-entry"></div>
+            <div id="replay"></div>
+            <div class="moon" aria-hidden="true">
+              <svg id="lobby-host" viewBox="-8 12 165 182"></svg>
+            </div>
           </div>
           <div class="house" id="house"></div>
         </div>
@@ -157,7 +162,7 @@
           <p class="row" style="gap:0 24px">
             <span>© 2026 <a href="https://www.linkedin.com/in/tomas-mico/" target="_blank" rel="noopener noreferrer" aria-label="Tomáš Mičo (LinkedIn, otvorí sa na novej karte)" style="display:inline-block;padding-block:11px;color:var(--lemon);text-underline-offset:3px">Tomáš Mičo (LinkedIn) <span aria-hidden="true">↗</span></a></span>
             <a id="about-game" href="about/sk/">O hre</a>
-            <span data-text="licence">Hotel Orákulum 1.7.5 · Licencia MIT</span>
+            <span data-text="licence">Hotel Orákulum 1.8.0 · Licencia MIT</span>
           </p>
         </div>
       </footer>
@@ -220,6 +225,8 @@
     <script defer src="speech-i18n.js"></script>
     <script defer src="speech-index.js"></script>
     <script defer src="speech.js"></script>
+    <script defer src="journey-i18n.js"></script>
+    <script defer src="finale.js"></script>
     <script defer src="app.js"></script>
   </body>
 </html>
