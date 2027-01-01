@@ -1,5 +1,5 @@
-const VERSION = 'orakulum-1.8.0';
-const PREVIOUS = 'orakulum-1.7.5.1';
+const VERSION = 'orakulum-1.8.1';
+const PREVIOUS = 'orakulum-1.8.0';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'catalogue.js', 'sk.js', 'en.js', 'cs.js',
   'journey-i18n.js', 'finale.js', 'finale.css',
   'speech.css', 'speech-i18n.js', 'speech-index.js', 'speech.js',
@@ -32,8 +32,10 @@ const UPDATED_SCRIPTS = {
   "finale.js": "360be7d464906144db2a090a2adde6b236553903e16fbf89f07d650651262c58",
   "finale.css": "bb2ecb1d0c820759ac1ab4a9798267934cbdc2d21db7644f90fac5d42705cd83",
   "awards.css": "ede635c2eb88e373b0a3912c2cf323db42536f7db23288224d93faf899127fbf",
-  "awards.js": "438d867757ad9777fc4d55493fc5ba81073cd7899df41a7db53465c40574f5e9",
-  "app.js": "b6d2c471c364577455a1e82746a86288c76167240c83b8af2f462d7daaec9a16",
+  "awards-art.js": "f2cfb643013794370fc1aac8ec29c0971dba55c3747ad5fbb1a5660e677706d1",
+  "about/hotel.svg": "a15f27769dd9835cd54b9979862825969961d835632927d8eed14c1c77307d6f",
+  "awards.js": "5d4da2c14cc83de689ddf6e29ed2f30bd4588d25fc801dc033f08bb21e5cb63d",
+  "app.js": "1525f47fa100c4ab36261487ed31c266e971dc1ea2c13251c6a7a9ed07e73787",
   "speech.js": "c176633e7d2dd986734a2834ac7688b62e49365ca2cffcb5aea8a70e7f0c10de",
   "speech-index.js": "5f8c79cf3ca2f26e713be527cd96071a46b1084a52da45b2c235a261605eb747",
   "style.css": "f57b150c904d49e0dd764c21aa7e8e93ac5574a463166d656c7f37c8c484ca00",
@@ -59,11 +61,11 @@ const UPDATED_SCRIPTS = {
   "sk.js": "6f11bd8296d06ad37b84f1ae68bf7825fd9a6daddf47ca8dd665403ddd01d8b1",
   "sl.js": "858b168fef62747fe680e17a0bca3a3b704b23b96437047cb56869d3aff08a43",
   "sv.js": "c89704856c3313ff86cb10611f1a1151e518c38261bc934af04790307424c4ad",
-  "awards-i18n.js": "a29fcf0613e3c99e974cf79579965cafb7a5ed309b5b3d3934f9510633143c80",
+  "awards-i18n.js": "2bcb91f5d86dd778339046d5059bdafc7b89ebd47cc5ee7f0e6313c892dd8f67",
   "speech-i18n.js": "2be9281d82849b6b52e6d6e4d0e790373c5e45c5fd961fd5e47c4d11963c27bf",
   "about/es/": "bd623d673ccdc1a63c2aa4513e217ca4990b90a89114ba37b0e69b0c0a496e13",
-  "index.html": "320d4dbfc68901fdae94bee46743df1d85dc1df8f95f67856aada19435773c4f",
-  "./": "320d4dbfc68901fdae94bee46743df1d85dc1df8f95f67856aada19435773c4f",
+  "index.html": "77ac257499ad0dfaef0da943428dc76d0652033ef8e53c77bd54afc899d3fb19",
+  "./": "77ac257499ad0dfaef0da943428dc76d0652033ef8e53c77bd54afc899d3fb19",
   "about/": "34975eef9b56b1d50e6db9bd6f5bf737cbaea61c13525d79b7b6f27bdde50176",
   "about/about.js": "d8285d5a640c804931951812e1709ea53bbba9a4ebc880c6b8d3c13bdd3d2f76",
   "about/breakfast-es.mp3": "9493d0b7bed660e9c7c46e2790081c5e95c9df99c91a4305e41ce234a82c2e57",

@@ -33,6 +33,23 @@ def check_floors(p, code, complete):
         print(code, '11 floors OK', flush=True)
 
 
+def check_certificate(p, code, index, earned):
+    # Save is enabled only after a successful PNG export, including the SVG scene.
+    p.locator('#view [data-save]:enabled').wait_for()
+    assert not p.locator('#view [data-share-game]').count()
+    assert p.locator('.aw-canvas').evaluate("""(canvas, [code, index, earned]) => {
+        const label = canvas.getAttribute('aria-label'), u = HOTEL.awards[code];
+        const n = Math.min(index + 1, 5);
+        if (canvas.width !== 2400 || canvas.height !== 1260 || !u.of ||
+            !label.includes(u.t[index]) || !label.includes(u.k[n - 1]) ||
+            !label.includes([n, u.of, 5].join(' ')) || label.includes('hotel-orakulum.eu')) return false;
+        // Sample the plain shaft between the decorative bands and the teeth.
+        const c = canvas.getContext('2d');
+        const pixel = x => c.getImageData(2 * x, 2 * 565, 1, 1).data.join();
+        return earned.every((has, i) => (pixel(590 + i * 131) !== pixel(505)) === has);
+    }""", [code, index, earned]), (code, index, earned)
+
+
 def check_progression(p, languages):
     floors = p.evaluate('HOTEL.floors.map(f => f.ids)')
     ids = [term for floor in floors for term in floor]
@@ -100,8 +117,11 @@ def check_progression(p, languages):
         p.click('[data-awards="keys"]')
         locked = p.get_attribute('[data-stage="4"]', 'data-locked')
         assert locked == ('false' if legacy else 'true'), (legacy, locked)
+        if legacy:
+            check_certificate(p, 'sk', 4, [False] * 4 + [True])
         p.click('#view [data-full]')
         assert p.locator('#view .aw-locked').is_visible()
+        assert not p.locator('#view [data-save]').count()
         close()
 
     seed(ids[:-1], [ids[-1]])
@@ -132,6 +152,15 @@ def check_progression(p, languages):
         assert p.locator('.finale q').text_content() == p.evaluate('code => HOTEL.journey[code].finale', code)
         assert p.locator('.finale-window').count() == len(ids)
         close()
+        p.click('[data-awards="keys"]')
+        check_certificate(p, code, 5, [True] * 5)
+        p.fill('#aw-name', 'Ž' * 64)
+        for i in range(5):
+            p.click(f'#view [data-stage="{i}"]')
+            check_certificate(p, code, i, [j <= i for j in range(5)])
+            assert 'Ž' * 64 in p.get_attribute('.aw-canvas', 'aria-label')
+        close()
+        assert 'Ž' * 64 not in p.evaluate(saved)
         check_floors(p, code, complete=True)
     p.click('[data-reset]')
     p.click('[data-wipe]')

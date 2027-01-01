@@ -16,6 +16,7 @@ def check(path):
 tracks=json.loads((root/'speech-index.js').read_text().split('=',1)[1].split(';')[0])
 paths=['app.js','speech-index.js','speech.js','sw.js','index.html','about/breakfast.mp3','about/breakfast-sk.mp3','about/breakfast-es.mp3']
 paths.extend(['journey-i18n.js','finale.js','finale.css','style.css','awards.js','awards.css'])
+paths.extend(['awards-art.js','awards-i18n.js','about/hotel.svg'])
 paths.extend(str(p.relative_to(root)) for p in (root/'about').glob('*/index.html'))
 for lang,t in tracks.items():
  paths.append('speech/direct/'+lang+'/ui.finale.mp3')
