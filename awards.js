@@ -119,7 +119,7 @@ window.HotelAwards = function createAwards({
       ${syllabus(game ? 5 : i, u)}
     </div>`);
     if (game) bindGameLink(u);
-    if (available) bindImage(s, u);
+    if (available) bindImage(s, u, route.keys);
     if (focus) $(focus)?.focus({ preventScroll: true });
   }
 
@@ -154,18 +154,22 @@ window.HotelAwards = function createAwards({
     };
   }
 
-  function bindImage(s, u) {
+  function bindImage(s, u, keys) {
     const { language: lang, pack } = context();
     const {kind, stage: i} = s;
-    const game = kind === 'game', j = Math.min(i, 4);
+    const game = kind === 'game', full = i === 5, stage = Math.min(i + 1, 5);
     const canvas = $('.aw-canvas'), person = $('#aw-name'), save = $('[data-save]');
     const status = $('.aw-status'), retry = $('[data-retry]');
     const title = game ? 'Hotel Orákulum' : u.t[i];
     const date = new Intl.DateTimeFormat(pack.locale, {day:'numeric', month:'long', year:'numeric'}).format(s.date);
     const filename = game ? `hotel-orakulum-${lang}.png` :
       `hotel-orakulum-${i === 5 ? 'I-V' : roman[i]}-${lang}-cert.png`;
-    const options = {kind, title, stage: j + 1, date, ui:u, lang, brand,
-      color:metals[j], character: elemir('key', game ? 'ok' : undefined)};
+    const caption = full ? (u.fullCert || u.cert + ' · ' + u.all) : u.cert;
+    const key = u.k[stage - 1];
+    // Reopening an earlier award shows the collection up to that milestone.
+    // Older saves can have gaps, so never infer earned keys from the number.
+    const options = game ? {kind, ui:u, brand, character:elemir('key', 'ok')} :
+      {kind, title, stage, full, caption, key, date, of:u.of, keys:keys.slice(0, stage)};
     let revision = 0, timer, image;
     function prepare(delay = 0) {
       const current = ++revision;
@@ -175,7 +179,9 @@ window.HotelAwards = function createAwards({
       retry.hidden = true;
       status.textContent = '';
       const name = game ? '' : s.name.trim().replace(/\s+/g,' ');
-      canvas.setAttribute('aria-label', [game ? u.teaser : u.cert, title, name, !game && roman[j]+' / V', !game && date].filter(Boolean).join(' · '));
+      const description = game ? [u.teaser, title] :
+        ['Hotel Orákulum', caption, title, name, date, [stage, u.of, 5].join(' '), key];
+      canvas.setAttribute('aria-label', description.filter(Boolean).join(' · '));
       timer = setTimeout(async () => {
         if (!canvas.isConnected) return;
         try {

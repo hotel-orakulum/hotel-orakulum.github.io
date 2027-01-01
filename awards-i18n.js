@@ -1,5 +1,7 @@
 window.HOTEL.awards = {
   "sk": {
+    "of": "z",
+    "fullCert": "Osvedčenie o absolvovaní celého kurzu",
     "k": [
       "Bronzový kľúč",
       "Strieborný kľúč",
@@ -51,6 +53,7 @@ window.HOTEL.awards = {
     "description": "Ako funguje AI a ako sa dá zneužiť? 149 pojmov v jednej hre. Text v 22 jazykoch, dabing v slovenčine, angličtine a španielčine."
   },
   "en": {
+    "of": "of",
     "k": [
       "Bronze key",
       "Silver key",
@@ -102,6 +105,7 @@ window.HOTEL.awards = {
     "description": "How does AI work and how can it be misused? One game, 149 concepts. Read in 22 languages and listen in English, Spanish or Slovak."
   },
   "bg": {
+    "of": "от",
     "k": [
       "Бронзов ключ",
       "Сребърен ключ",
@@ -153,6 +157,8 @@ window.HOTEL.awards = {
     "description": "Как работи ИИ и какво може да се обърка? 149 понятия в една игра. Текст на 22 езика и дублаж на английски, испански и словашки."
   },
   "cs": {
+    "of": "z",
+    "fullCert": "Osvědčení o absolvování celého kurzu",
     "k": [
       "Bronzový klíč",
       "Stříbrný klíč",
@@ -204,6 +210,7 @@ window.HOTEL.awards = {
     "description": "Jak AI funguje a co se může pokazit? 149 pojmů v jedné hře. Text ve 22 jazycích, dabing ve slovenštině, angličtině a španělštině."
   },
   "hr": {
+    "of": "od",
     "k": [
       "Brončani ključ",
       "Srebrni ključ",
@@ -255,6 +262,7 @@ window.HOTEL.awards = {
     "description": "Kako radi AI i što može poći po zlu? 149 pojmova u jednoj igri. Tekst na 22 jezika, glasovi na engleskom, španjolskom i slovačkom."
   },
   "hu": {
+    "of": "/",
     "k": [
       "Bronzkulcs",
       "Ezüstkulcs",
@@ -306,6 +314,7 @@ window.HOTEL.awards = {
     "description": "Hogyan működik az MI, és mi romolhat el? 149 fogalom egy játékban. Szöveg 22 nyelven, szinkron angolul, spanyolul és szlovákul."
   },
   "pl": {
+    "of": "z",
     "k": [
       "Brązowy klucz",
       "Srebrny klucz",
@@ -357,6 +366,7 @@ window.HOTEL.awards = {
     "description": "Jak działa AI i co może pójść nie tak? 149 pojęć w jednej grze. Tekst w 22 językach, dubbing po angielsku, hiszpańsku i słowacku."
   },
   "ro": {
+    "of": "din",
     "k": [
       "Cheia de bronz",
       "Cheia de argint",
@@ -408,6 +418,7 @@ window.HOTEL.awards = {
     "description": "Cum funcționează IA și ce poate merge prost? 149 de concepte într-un singur joc. Text în 22 de limbi și dublaj în engleză, spaniolă și slovacă."
   },
   "sl": {
+    "of": "od",
     "k": [
       "Bronasti ključ",
       "Srebrni ključ",
@@ -459,6 +470,7 @@ window.HOTEL.awards = {
     "description": "Kako deluje UI in kaj gre lahko narobe? 149 pojmov v eni igri. Besedilo v 22 jezikih, glasovi v angleščini, španščini in slovaščini."
   },
   "de": {
+    "of": "von",
     "k": [
       "Bronzeschlüssel",
       "Silberschlüssel",
@@ -510,6 +522,7 @@ window.HOTEL.awards = {
     "description": "Wie funktioniert KI und wo liegen die Risiken? 149 Begriffe in einem Spiel. Texte in 22 Sprachen, Ton auf Englisch, Spanisch und Slowakisch."
   },
   "fr": {
+    "of": "sur",
     "k": [
       "Clé de bronze",
       "Clé d’argent",
@@ -561,6 +574,8 @@ window.HOTEL.awards = {
     "description": "Comment fonctionne l’IA et où sont les risques ? 149 notions dans un seul jeu. Texte en 22 langues et doublage en anglais, en espagnol et en slovaque."
   },
   "es": {
+    "of": "de",
+    "fullCert": "Certificado de finalización del curso completo",
     "k": [
       "Llave de bronce",
       "Llave de plata",
@@ -612,6 +627,7 @@ window.HOTEL.awards = {
     "description": "¿Cómo funciona la IA y qué puede salir mal? 149 conceptos en un solo juego. Texto en 22 idiomas y doblaje en español, inglés y eslovaco."
   },
   "it": {
+    "of": "di",
     "k": [
       "Chiave di bronzo",
       "Chiave d’argento",
@@ -663,6 +679,7 @@ window.HOTEL.awards = {
     "description": "Come funziona l’IA e cosa può andare storto? 149 concetti in un solo gioco. Testi in 22 lingue e doppiaggio in inglese, spagnolo e slovacco."
   },
   "pt": {
+    "of": "de",
     "k": [
       "Chave de bronze",
       "Chave de prata",
@@ -714,6 +731,7 @@ window.HOTEL.awards = {
     "description": "Como funciona a IA e o que pode correr mal? 149 conceitos num só jogo. Texto em 22 línguas e dobragem em inglês, espanhol e eslovaco."
   },
   "nl": {
+    "of": "van",
     "k": [
       "Bronzen sleutel",
       "Zilveren sleutel",
@@ -765,6 +783,7 @@ window.HOTEL.awards = {
     "description": "Hoe werkt AI en wat kan er misgaan? 149 begrippen in één spel. Tekst in 22 talen en stemmen in het Engels, Spaans en Slowaaks."
   },
   "sv": {
+    "of": "av",
     "k": [
       "Bronsnyckel",
       "Silvernyckel",
@@ -816,6 +835,7 @@ window.HOTEL.awards = {
     "description": "Hur fungerar AI och vad kan gå fel? 149 begrepp i ett spel. Text på 22 språk och tal på engelska, spanska och slovakiska."
   },
   "da": {
+    "of": "af",
     "k": [
       "Bronzenøgle",
       "Sølvnøgle",
@@ -867,6 +887,7 @@ window.HOTEL.awards = {
     "description": "Hvordan virker AI, og hvad kan gå galt? 149 begreber i ét spil. Tekst på 22 sprog og tale på engelsk, spansk og slovakisk."
   },
   "el": {
+    "of": "από",
     "k": [
       "Χάλκινο κλειδί",
       "Ασημένιο κλειδί",
@@ -918,6 +939,7 @@ window.HOTEL.awards = {
     "description": "Πώς λειτουργεί η ΤΝ και τι μπορεί να πάει στραβά; 149 έννοιες σε ένα παιχνίδι. Κείμενο σε 22 γλώσσες και αφήγηση στα αγγλικά, τα ισπανικά και τα σλοβακικά."
   },
   "fi": {
+    "of": "/",
     "k": [
       "Pronssiavain",
       "Hopea-avain",
@@ -969,6 +991,7 @@ window.HOTEL.awards = {
     "description": "Miten tekoäly toimii ja mikä voi mennä pieleen? 149 käsitettä yhdessä pelissä. Teksti 22 kielellä, ääniraita englanniksi, espanjaksi ja slovakiksi."
   },
   "lt": {
+    "of": "iš",
     "k": [
       "Bronzinis raktas",
       "Sidabrinis raktas",
@@ -1020,6 +1043,7 @@ window.HOTEL.awards = {
     "description": "Kaip veikia DI ir kas gali nepavykti? 149 sąvokos viename žaidime. Tekstas 22 kalbomis, įgarsinimas anglų, ispanų ir slovakų kalbomis."
   },
   "lv": {
+    "of": "no",
     "k": [
       "Bronzas atslēga",
       "Sudraba atslēga",
@@ -1071,6 +1095,7 @@ window.HOTEL.awards = {
     "description": "Kā darbojas MI un kas var noiet greizi? 149 jēdzieni vienā spēlē. Teksts 22 valodās, audio angļu, spāņu un slovāku valodā."
   },
   "et": {
+    "of": "/",
     "k": [
       "Pronksvõti",
       "Hõbevõti",

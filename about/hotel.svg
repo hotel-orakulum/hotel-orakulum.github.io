@@ -11,4 +11,4 @@
 <path d="M91 97q9 7 18 0" stroke="#8d2f4b" stroke-width="3" fill="none" stroke-linecap="round"/>
 <path d="M100 87q-9-4-15 3-5 5-10 1 4 10 14 7 8-2 11-7 3 5 11 7 10 3 14-7-5 4-10-1-6-7-15-3z" fill="#2b0f1d"/>
 <path d="M60 134q-22 4-28 22" stroke="#2b0f1d" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M60 134q-14 3-21 11" stroke="#4a2234" stroke-width="3" fill="none"/>
-<circle cx="32" cy="152" r="9" fill="#fff5e6"/><ellipse cx="32" cy="139" rx="38" ry="6.500" fill="#c9b9a0"/><ellipse cx="32" cy="136" rx="38" ry="6" fill="#fff5e6"/><g transform="translate(32 137)"><circle cx="-13" cy="-15" r="10" fill="none" stroke="#ffe27a" stroke-width="7"/><path d="M-3-15h30M16-15v11M25-15v8" stroke="#ffe27a" stroke-width="7" fill="none"/></g></g></g></svg>
+<circle cx="32" cy="152" r="9" fill="#fff5e6"/><ellipse cx="32" cy="139" rx="38" ry="6.500" fill="#c9b9a0"/><ellipse cx="32" cy="136" rx="38" ry="6" fill="#fff5e6"/><g id="tray-key" transform="translate(32 137)"><circle cx="-13" cy="-15" r="10" fill="none" stroke="#ffe27a" stroke-width="7"/><path d="M-3-15h30M16-15v11M25-15v8" stroke="#ffe27a" stroke-width="7" fill="none"/></g></g></g></svg>
